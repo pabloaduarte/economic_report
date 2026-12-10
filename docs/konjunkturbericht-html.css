@@ -408,8 +408,9 @@ main.content {
 }
 
 .report-cover,
-main.content > section.level3,
-section.level1 > section.level3,
+section.level3,
+section.level2 > h2,
+.chapter-divider-media,
 section.level1 > h1,
 main.content > h3,
 main.content > p,
@@ -419,6 +420,12 @@ main.content > .manual-toc {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.chapter-divider-media {
+  width: calc(100% - 3rem);
+  margin: 0 auto 2.5rem auto;
+  text-align: center;
 }
 
 /* --- Premium Cover Page --- */
@@ -509,29 +516,45 @@ section.level1 > h1 {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
 }
 
-/* --- Card Split Pane Layouts --- */
-main.content > section.level3,
-section.level1 > section.level3,
-main.content > section.level2,
-section.level1 > section.level2 {
+/* --- Subsection Wrappers (Level 2) --- */
+section.level2 {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+section.level2 > h2 {
   width: calc(100% - 3rem);
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
+  margin: 2.5rem auto 1.25rem auto !important;
+  padding: 0 0 0.5rem 0.25rem;
+  color: var(--accent);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(220, 166, 100, 0.45);
+}
+
+/* --- Card Split Pane Layouts (All Level 3 Slides) --- */
+section.level3 {
+  width: calc(100% - 3rem);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
   padding: 2.2rem !important;
   box-sizing: border-box !important;
-  background: rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(220, 166, 100, 0.15) !important;
+  border: 1px solid rgba(220, 166, 100, 0.18) !important;
   border-radius: 16px !important;
   box-shadow: var(--shadow);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-main.content > section.level3:hover,
-section.level1 > section.level3:hover,
-main.content > section.level2:hover,
-section.level1 > section.level2:hover {
+section.level3:hover {
   transform: translateY(-3px) scale(1.002);
   box-shadow: 0 15px 45px rgba(0, 47, 106, 0.08);
 }
@@ -547,11 +570,8 @@ section.level3 h3 {
   padding-bottom: 0.75rem;
 }
 
-/* --- Special Styling for Unlisted Divider Slide Cards (Level 3 & Level 2) --- */
-main.content > section.level3.unlisted,
-section.level1 > section.level3.unlisted,
-main.content > section.level2,
-section.level1 > section.level2 {
+/* --- Special Styling for Unlisted Intro/Summary Cards (Level 3) --- */
+section.level3.unlisted {
   background: 
     linear-gradient(135deg, rgba(0, 47, 106, 0.03) 0%, rgba(220, 166, 100, 0.02) 100%),
     #ffffff !important;
@@ -561,16 +581,12 @@ section.level1 > section.level2 {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-main.content > section.level3.unlisted:hover,
-section.level1 > section.level3.unlisted:hover,
-main.content > section.level2:hover,
-section.level1 > section.level2:hover {
+section.level3.unlisted:hover {
   transform: translateY(-3px) scale(1.002);
   box-shadow: 0 15px 45px rgba(0, 47, 106, 0.08);
 }
 
-section.level3.unlisted h3,
-section.level2 h2 {
+section.level3.unlisted h3 {
   margin: 0 0 1.5rem 0 !important;
   color: var(--accent);
   font-size: clamp(1.4rem, 2.2vw, 1.85rem) !important;
@@ -913,11 +929,12 @@ section.level3:not(.report-cover):not(#rechtliche-hinweise):not(#legal-notice):n
   }
 
   main.content > h3,
-  main.content > section.level3 {
+  section.level3 {
     width: calc(100% - 1.5rem);
     padding: 1.5rem !important;
   }
 
+  .card-split-pane,
   .columns {
     grid-template-columns: 1fr;
   }
@@ -1033,7 +1050,7 @@ section.level3:not(.report-cover):not(#rechtliche-hinweise):not(#legal-notice):n
     width: 14in !important;
     min-width: 14in !important;
     max-width: 14in !important;
-    padding: 0.65in 0.7i 0.78in !important;
+    padding: 0.65in 0.7in 0.78in !important;
     font-size: 28pt !important;
     line-height: 1.1 !important;
     letter-spacing: 0 !important;

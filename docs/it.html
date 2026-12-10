@@ -116,7 +116,8 @@ ul.task-list li input[type="checkbox"] {
     customPdfLink.className = 'pdf-download-link';
     customPdfLink.target = '_blank';
     customPdfLink.href = docLang === 'de' ? 'Konjunkturbericht_de.pdf' : `Konjunkturbericht_${docLang}.pdf`;
-    customPdfLink.innerText = docLang === 'de' ? 'Bericht (PDF)' : 'Report (PDF)';
+    const pdfLabels = { de: 'Bericht (PDF)', en: 'Report (PDF)', es: 'Informe (PDF)', it: 'Rapporto (PDF)' };
+    customPdfLink.innerText = pdfLabels[docLang] || 'Report (PDF)';
 
     headerRight.appendChild(customLangSwitcher);
     headerRight.appendChild(customPdfLink);
@@ -342,22 +343,21 @@ window.Quarto = {
    
   <ul class="collapse">
   <li><a href="#introduzione" id="toc-introduzione" class="nav-link active" data-scroll-target="#introduzione">Introduzione</a></li>
-  <li><a href="#congiuntura" id="toc-congiuntura" class="nav-link" data-scroll-target="#congiuntura">Congiuntura</a></li>
-  <li><a href="#shock-del-prezzo-del-petrolio" id="toc-shock-del-prezzo-del-petrolio" class="nav-link" data-scroll-target="#shock-del-prezzo-del-petrolio">Shock del prezzo del petrolio</a></li>
-  <li><a href="#inflazione-e-politica-monetaria" id="toc-inflazione-e-politica-monetaria" class="nav-link" data-scroll-target="#inflazione-e-politica-monetaria">Inflazione e politica monetaria</a>
+  <li><a href="#i-tassi-di-interesse-continuano-a-salire" id="toc-i-tassi-di-interesse-continuano-a-salire" class="nav-link" data-scroll-target="#i-tassi-di-interesse-continuano-a-salire">I tassi di interesse continuano a salire</a></li>
+  <li><a href="#la-pressione-inflazionistica-non-si-attenua" id="toc-la-pressione-inflazionistica-non-si-attenua" class="nav-link" data-scroll-target="#la-pressione-inflazionistica-non-si-attenua">La pressione inflazionistica non si attenua</a>
   <ul class="collapse">
-  <li><a href="#usa-1" id="toc-usa-1" class="nav-link" data-scroll-target="#usa-1">USA</a></li>
-  <li><a href="#zona-euro-e-aspettative" id="toc-zona-euro-e-aspettative" class="nav-link" data-scroll-target="#zona-euro-e-aspettative">Zona euro e aspettative</a></li>
-  <li><a href="#politica-monetaria-e-tassi-di-interesse" id="toc-politica-monetaria-e-tassi-di-interesse" class="nav-link" data-scroll-target="#politica-monetaria-e-tassi-di-interesse">Politica monetaria e tassi di interesse</a></li>
+  <li><a href="#energia-e-geopolitica" id="toc-energia-e-geopolitica" class="nav-link" data-scroll-target="#energia-e-geopolitica">Energia e geopolitica</a></li>
+  <li><a href="#usa-3" id="toc-usa-3" class="nav-link" data-scroll-target="#usa-3">USA</a></li>
+  <li><a href="#eurozona-e-aspettative" id="toc-eurozona-e-aspettative" class="nav-link" data-scroll-target="#eurozona-e-aspettative">Eurozona e aspettative</a></li>
   </ul></li>
-  <li><a href="#economia-reale" id="toc-economia-reale" class="nav-link" data-scroll-target="#economia-reale">Economia reale</a>
+  <li><a href="#leconomia-finora-tiene" id="toc-leconomia-finora-tiene" class="nav-link" data-scroll-target="#leconomia-finora-tiene">L’economia finora tiene</a>
   <ul class="collapse">
-  <li><a href="#condizioni-di-finanziamento" id="toc-condizioni-di-finanziamento" class="nav-link" data-scroll-target="#condizioni-di-finanziamento">Condizioni di finanziamento</a></li>
-  <li><a href="#consumi-privati-e-mercato-del-lavoro-usa" id="toc-consumi-privati-e-mercato-del-lavoro-usa" class="nav-link" data-scroll-target="#consumi-privati-e-mercato-del-lavoro-usa">Consumi privati e mercato del lavoro USA</a></li>
-  <li><a href="#zona-euro-3" id="toc-zona-euro-3" class="nav-link" data-scroll-target="#zona-euro-3">Zona euro</a></li>
+  <li><a href="#panoramica" id="toc-panoramica" class="nav-link" data-scroll-target="#panoramica">Panoramica</a></li>
+  <li><a href="#usa-5" id="toc-usa-5" class="nav-link" data-scroll-target="#usa-5">USA</a></li>
+  <li><a href="#eurozona" id="toc-eurozona" class="nav-link" data-scroll-target="#eurozona">Eurozona</a></li>
   <li><a href="#cina" id="toc-cina" class="nav-link" data-scroll-target="#cina">Cina</a></li>
   </ul></li>
-  <li><a href="#prospettive" id="toc-prospettive" class="nav-link" data-scroll-target="#prospettive">Prospettive</a></li>
+  <li><a href="#prospettive-economiche-crescita-nonostante-i-venti-contrari" id="toc-prospettive-economiche-crescita-nonostante-i-venti-contrari" class="nav-link" data-scroll-target="#prospettive-economiche-crescita-nonostante-i-venti-contrari">Prospettive economiche: crescita nonostante i venti contrari</a></li>
   </ul>
 </nav>
 </div>
@@ -368,7 +368,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Rapporto Congiunturale</h1>
-<p class="subtitle lead">Rapporto Congiunturale</p>
+<p class="subtitle lead">Tassi più alti, margini più stretti</p>
 </div>
 
 
@@ -385,7 +385,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data di Pubblicazione</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">1 novembre 2026</p>
+      <p class="date">1 gennaio 2026</p>
     </div>
   </div>
   
@@ -406,388 +406,35 @@ Rapporto Congiunturale
 Pablo Duarte
 </div>
 <div class="cover-date">
-Novembre 2026
+Dicembre 2026
 </div>
 </div>
 <section id="introduzione" class="level1">
 <h1>Introduzione</h1>
-<section id="sintesi-del-quadro-macroeconomico" class="level3 unlisted">
-<h3 class="unlisted anchored" data-anchor-id="sintesi-del-quadro-macroeconomico">Sintesi del quadro macroeconomico</h3>
-<p><strong>Globale: Lo shock del prezzo del petrolio persiste</strong></p>
-<p>I prezzi del petrolio sono scesi di recente, ma lo shock persiste. Gli elevati costi dell’energia e dei trasporti, uniti ai rischi inflazionistici, gravano sull’economia globale.</p>
-<p><strong>USA: Aumentano i rischi per la crescita</strong></p>
-<p>I consumi privati rimangono il principale motore di crescita. Tuttavia, un tasso di risparmio in calo, gli elevati costi di finanziamento e i mercati azionari volatili accrescono i rischi.</p>
-<p><strong>Area euro: La Germania si riprende, l’inflazione continua a salire</strong></p>
-<p>La Germania guadagna slancio, mentre la Francia rimane debole. Il nuovo aumento dell’inflazione ostacola una ripresa più ampia.</p>
-<p><strong>Cina: La politica monetaria sostiene, ma l’economia interna rimane debole</strong></p>
-<p>La crisi immobiliare e la debole fiducia dei consumatori gravano sulla domanda interna. Una politica monetaria espansiva tenta di contrastare questo andamento.</p>
-</section>
-<section id="leconomia-resisterà-allo-shock-del-prezzo-del-petrolio" class="level3 unlisted">
-<h3 class="unlisted anchored" data-anchor-id="leconomia-resisterà-allo-shock-del-prezzo-del-petrolio">L’economia resisterà allo shock del prezzo del petrolio?</h3>
-<p><img src="eiche.png" class="feature-image nolightbox img-fluid"></p>
+<section id="prospettive-macroeconomiche-in-sintesi" class="level3 unlisted">
+<h3 class="unlisted anchored" data-anchor-id="prospettive-macroeconomiche-in-sintesi">Prospettive macroeconomiche in sintesi</h3>
+<p><strong>Globale: lo shock del prezzo del petrolio persiste</strong></p>
+<p>I prezzi del petrolio restano volatili e lo shock continua. Gli elevati costi energetici e di trasporto, uniti ai rischi inflazionistici, pesano sulla congiuntura globale.</p>
+<p><strong>USA: aumentano i rischi per la crescita</strong></p>
+<p>I consumi privati restano il principale motore della crescita, sostenuti da un mercato del lavoro robusto. Un tasso di risparmio basso, tassi di riferimento in aumento, maggiori costi di finanziamento e mercati azionari volatili accrescono i rischi congiunturali.</p>
+<p><strong>Eurozona: la Germania si riprende, l’inflazione resta elevata</strong></p>
+<p>La ripresa della Germania prosegue, mentre la Francia rimane debole. Spagna e Italia perdono slancio. La pressione inflazionistica resta elevata.</p>
+<p><strong>Cina: la politica monetaria sostiene, l’economia interna resta debole</strong></p>
+<p>La crisi immobiliare e il debole clima di fiducia dei consumatori pesano sulla domanda interna. Una politica monetaria espansiva cerca di contrastare la tendenza.</p>
 </section>
 </section>
-<section id="congiuntura" class="level1">
-<h1>Congiuntura</h1>
-<section id="usa-ed-eurozona-continuano-a-espandersi-ma-a-ritmo-più-lento" class="level3">
-<h3 class="anchored" data-anchor-id="usa-ed-eurozona-continuano-a-espandersi-ma-a-ritmo-più-lento">USA ed Eurozona continuano a espandersi, ma a ritmo più lento</h3>
-<p>A ottobre la situazione aziendale negli USA e nell’Eurozona è rimasta in territorio espansivo, sebbene abbia registrato un lieve rallentamento. L’indice dei responsabili degli acquisti (PMI) si è attestato a 51,7 nell’Eurozona e a 55,9 negli Stati Uniti. In Cina il quadro è rimasto diviso: l’indice ufficiale NBS, sceso a 49,7, è tornato poco sotto la soglia neutrale, mentre il PMI privato RatingDog, focalizzato sulle imprese esportatrici, si è attestato a 52,0.</p>
-<div class="chart-wrapper">
-<a href="charts/it/pmis_global_it.svg" class="lightbox"><img id="img-pmis_global" src="charts/it/pmis_global_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('pmis_global', 'pmis_global.svg', 'svg')">
-Salva
-</button>
+<section id="i-tassi-di-interesse-continuano-a-salire" class="level1">
+<h1>I tassi di interesse continuano a salire</h1>
+<div class="chapter-divider-media">
+<p><img src="bank.png" class="feature-image nolightbox img-fluid"></p>
 </div>
-</div>
-</section>
-<section id="i-consumi-usa-rimangono-il-principale-pilastro-della-crescita" class="level3">
-<h3 class="anchored" data-anchor-id="i-consumi-usa-rimangono-il-principale-pilastro-della-crescita">I consumi USA rimangono il principale pilastro della crescita</h3>
-<p>Nel terzo trimestre del 2026 il PIL reale statunitense è cresciuto del 2,07 % rispetto all’anno precedente (dopo il 2,19 % del secondo trimestre). I consumi privati hanno rappresentato il principale motore di crescita con 1,7 punti percentuali. Il contributo diretto alla crescita degli investimenti legati all’IA (hardware + software) è stato di ben 0,9 punti percentuali, ma le importazioni nette hanno contribuito per -1,18 punti percentuali alla crescita. Sebbene siano state investite ingenti somme in infrastrutture IT, gran parte di esse è stata acquistata all’estero. Gli investimenti rimangono fortemente concentrati su hardware e software per l’IA. Il contributo alla crescita di tutti gli altri investimenti è stato molto modesto, pari a 0,15 punti percentuali.</p>
-<div class="chart-wrapper">
-<a href="charts/it/us_gdp_contributions_it.svg" class="lightbox"><img id="img-us_gdp_contributions" src="charts/it/us_gdp_contributions_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('us_gdp_contributions', 'us_gdp_contributions.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="la-germania-continua-a-riprendersi-la-francia-no" class="level3">
-<h3 class="anchored" data-anchor-id="la-germania-continua-a-riprendersi-la-francia-no">La Germania continua a riprendersi, la Francia no</h3>
-<p>In Germania la situazione aziendale migliora, mentre in Francia peggiora sensibilmente. In Germania il PMI composito si è attestato a 53,4. I nuovi ordini provengono principalmente dal settore della difesa e dall’industria dell’IA. In Francia, al contrario, la situazione è crollata: il PMI composito è scivolato a 46,6 punti, soprattutto a causa della debolezza del settore dei servizi. L’instabilità politica e gli elevati costi di finanziamento hanno peggiorato le prospettive per il prossimo anno.</p>
+<section id="i-mercati-dei-capitali-scontano-ulteriori-strette-monetarie" class="level3">
+<h3 class="anchored" data-anchor-id="i-mercati-dei-capitali-scontano-ulteriori-strette-monetarie">I mercati dei capitali scontano ulteriori strette monetarie</h3>
+<p>I mercati dei futures scontano per la banca centrale statunitense Fed ulteriori rialzi dei tassi di almeno 25 punti base fino a luglio 2027, dopo che a dicembre ha annunciato il secondo aumento consecutivo. Fino a gennaio 2028 non sono poi attesi ulteriori passi al rialzo. Il tasso di riferimento si collocherebbe così su un livello superiore a quello precedente ai tagli dei tassi dello scorso anno sotto il presidente della Fed Powell. Per l’Eurozona sono prezzati fino a luglio 2027 ulteriori rialzi per un totale di circa 50 punti base, di cui circa 20 punti base entro gennaio 2027. Il livello atteso dei tassi in Europa resta nettamente inferiore a quello degli Stati Uniti.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Germania</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Francia</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Fed (USA)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">BCE (Zona Euro)</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/pmis_de_sectors_it.svg" class="lightbox"><img id="img-pmis_de_sectors" src="charts/it/pmis_de_sectors_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('pmis_de_sectors', 'pmis_de_sectors.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/pmis_fr_sectors_it.svg" class="lightbox"><img id="img-pmis_fr_sectors" src="charts/it/pmis_fr_sectors_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('pmis_fr_sectors', 'pmis_fr_sectors.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="leconomia-interna-cinese-rimane-debole" class="level3">
-<h3 class="anchored" data-anchor-id="leconomia-interna-cinese-rimane-debole">L’economia interna cinese rimane debole</h3>
-<p>Gli indici dei responsabili degli acquisti di ottobre 2026 segnalano una persistente fragilità dell’economia interna cinese. Il PMI ufficiale NBS nel settore manifatturiero è sceso nuovamente sotto la soglia neutrale a 49,3 punti, attestandosi nei servizi esattamente sulla soglia di 50,0 punti. Il PMI privato RatingDog si è mantenuto in territorio espansivo con 52,0 punti nell’industria e 50,8 punti nei servizi.</p>
-<div class="chart-wrapper">
-<a href="charts/it/china_pmi_it.svg" class="lightbox"><img id="img-china_pmi" src="charts/it/china_pmi_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('china_pmi', 'china_pmi.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-</section>
-<section id="shock-del-prezzo-del-petrolio" class="level1">
-<h1>Shock del prezzo del petrolio</h1>
-<section id="shock-del-prezzo-del-petrolio-1" class="level2 unlisted">
-<h2 class="unlisted anchored" data-anchor-id="shock-del-prezzo-del-petrolio-1">Shock del prezzo del petrolio</h2>
-<p><img src="commodities.png" class="feature-image nolightbox img-fluid"></p>
-<section id="i-prezzi-del-petrolio-scendono-ma-lo-shock-persiste" class="level3">
-<h3 class="anchored" data-anchor-id="i-prezzi-del-petrolio-scendono-ma-lo-shock-persiste">I prezzi del petrolio scendono, ma lo shock persiste</h3>
-<p>I prezzi del petrolio sono scesi sensibilmente negli ultimi giorni. Anche i prezzi a termine per le consegne di greggio a un anno hanno registrato un calo, pur rimanendo nettamente al di sopra dei livelli antecedenti l’inizio della guerra in Iran. Nel 2022, dopo un aumento di entità analoga, a questo punto dell’anno i future sul greggio si erano già ampiamente normalizzati.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Curva Forward</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Studio Eventi</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/brent_forward_curve_it.svg" class="lightbox"><img id="img-brent_forward_curve" src="charts/it/brent_forward_curve_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('brent_forward_curve', 'brent_forward_curve.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/brent_event_study_it.svg" class="lightbox"><img id="img-brent_event_study" src="charts/it/brent_event_study_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('brent_event_study', 'brent_event_study.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="i-prezzi-europei-del-gas-rimangono-sensibilmente-elevati" class="level3">
-<h3 class="anchored" data-anchor-id="i-prezzi-europei-del-gas-rimangono-sensibilmente-elevati">I prezzi europei del gas rimangono sensibilmente elevati</h3>
-<p>L’Europa rimane fortemente dipendente dalle importazioni di petrolio e gas. Dopo un nuovo rialzo, i future olandesi sul gas naturale TTF con scadenza a un mese sono recentemente tornati a scendere, attestandosi circa il 170 % al di sopra del livello antecedente l’inizio della guerra in Iran. Nella crisi energetica del 2022 i prezzi europei del gas si erano temporaneamente triplicati. In questo periodo dell’anno erano tuttavia già fortemente scesi, dopo che la mancata offerta russa era stata in gran parte sostituita dalle importazioni di GNL.</p>
-<div class="chart-wrapper">
-<a href="charts/it/ttf_gas_it.svg" class="lightbox"><img id="img-ttf_gas" src="charts/it/ttf_gas_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('ttf_gas', 'ttf_gas.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="lenergia-più-cara-grava-sul-potere-dacquisto" class="level3">
-<h3 class="anchored" data-anchor-id="lenergia-più-cara-grava-sul-potere-dacquisto">L’energia più cara grava sul potere d’acquisto</h3>
-<p>I prezzi di beni alimentari ed energia vengono esclusi per analizzare l’andamento di fondo dell’inflazione. Per la percezione del potere d’acquisto e il comportamento elettorale sono tuttavia determinanti proprio questi prezzi. Dopo il forte aumento del 2021 i prezzi dell’energia si sono sì stabilizzati, ma i prezzi alimentari continuano a salire. La guerra in Iran ha ora spinto nuovamente al rialzo i costi energetici: negli USA si collocano il 24 % al di sopra del livello antecedente l’elezione di Trump (nov. 2024), nell’Eurozona sono al 19 %.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Zona Euro</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/us_cpi_en_it.svg" class="lightbox"><img id="img-us_cpi_en" src="charts/it/us_cpi_en_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('us_cpi_en', 'us_cpi_en.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/ea_hicp_en_it.svg" class="lightbox"><img id="img-ea_hicp_en" src="charts/it/ea_hicp_en_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('ea_hicp_en', 'ea_hicp_en.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="i-mercati-predittivi-non-prevedono-una-rapida-riapertura-di-hormuz" class="level3">
-<h3 class="anchored" data-anchor-id="i-mercati-predittivi-non-prevedono-una-rapida-riapertura-di-hormuz">I mercati predittivi non prevedono una rapida riapertura di Hormuz</h3>
-<p>La riapertura dello Stretto di Hormuz è determinante per l’offerta di greggio. I mercati predittivi scontano ormai una riapertura entro la fine di novembre con una probabilità di appena il 3 % circa. Per la fine di dicembre la probabilità si attesta a poco meno dell’8 %, riflettendo la persistenza dei premi al rischio nei costi globali di trasporto ed energia.</p>
-<div class="chart-wrapper">
-<a href="charts/it/hormuz_payoffs_it.svg" class="lightbox"><img id="img-hormuz_payoffs" src="charts/it/hormuz_payoffs_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('hormuz_payoffs', 'hormuz_payoffs.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-</section>
-</section>
-<section id="inflazione-e-politica-monetaria" class="level1">
-<h1>Inflazione e politica monetaria</h1>
-<section id="inflazione-e-politica-monetaria-1" class="level2 unlisted">
-<h2 class="unlisted anchored" data-anchor-id="inflazione-e-politica-monetaria-1">Inflazione e politica monetaria</h2>
-<p><img src="street.png" class="feature-image nolightbox img-fluid"></p>
-</section>
-<section id="usa-1" class="level2">
-<h2 class="anchored" data-anchor-id="usa-1">USA</h2>
-<section id="linflazione-usa-rimane-elevata-e-supera-le-aspettative" class="level3">
-<h3 class="anchored" data-anchor-id="linflazione-usa-rimane-elevata-e-supera-le-aspettative">L’inflazione USA rimane elevata e supera le aspettative</h3>
-<p>A ottobre i prezzi al consumo negli Stati Uniti hanno continuato a salire in misura marcata. L’indice dei prezzi al consumo (CPI) è aumentato dello 0,4 % rispetto al mese precedente, collocandosi leggermente al di sopra del consenso pari allo 0,3 %. Il CPI al netto di alimentari ed energia è salito dello 0,3 %, anch’esso lievemente superiore allo 0,2 % atteso dai partecipanti al sondaggio mensile di Bloomberg. L’agenzia statistica BLS non ha pubblicato dati annuali, poiché i prezzi di ottobre dell’anno precedente non erano stati rilevati a causa del government shutdown. Rispetto a settembre dell’anno precedente, l’indice dei prezzi al consumo è aumentato del 4,1 % e l’indice core del 2,8 %.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">CPI Generale</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">CPI di Fondo</a></li></ul>
-<div class="tab-content">
-<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/cpi_vs_expectations_usa_it.svg" class="lightbox"><img id="img-cpi_vs_expectations_usa" src="charts/it/cpi_vs_expectations_usa_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('cpi_vs_expectations_usa', 'cpi_vs_expectations_usa.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/core_cpi_vs_expectations_usa_it.svg" class="lightbox"><img id="img-core_cpi_vs_expectations_usa" src="charts/it/core_cpi_vs_expectations_usa_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('core_cpi_vs_expectations_usa', 'core_cpi_vs_expectations_usa.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="quadro-differente-a-seconda-della-misura-di-inflazione" class="level3">
-<h3 class="anchored" data-anchor-id="quadro-differente-a-seconda-della-misura-di-inflazione">Quadro differente a seconda della misura di inflazione</h3>
-<p>L’inflazione viene misurata attraverso diversi indici: il CPI rileva i prezzi al consumo, l’indice PCE la spesa per consumi delle famiglie e il deflatore del PIL i prezzi di tutti i beni e servizi prodotti internamente. I tassi di inflazione di tutti e tre gli indicatori hanno raggiunto il picco a metà 2022. A settembre 2026 il tasso di inflazione dell’indice PCE core preferito dalla Fed (esclusi energia e alimentari) si è attestato al 3,1 %. Il nuovo presidente della Fed Kevin Warsh prende in considerazione, tra l’altro, la «trimmed-mean inflation», che esclude i rincari e i cali di prezzo più marcati. In base a questa misura, a settembre l’inflazione oscillava tra il 2,3 % e il 2,7 %.</p>
-<div class="chart-wrapper">
-<a href="charts/it/pce_cpi_deflator_usa_it.svg" class="lightbox"><img id="img-pce_cpi_deflator_usa" src="charts/it/pce_cpi_deflator_usa_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('pce_cpi_deflator_usa', 'pce_cpi_deflator_usa.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="in-quasi-la-metà-delle-componenti-del-pce-linflazione-supera-il-3" class="level3">
-<h3 class="anchored" data-anchor-id="in-quasi-la-metà-delle-componenti-del-pce-linflazione-supera-il-3">In quasi la metà delle componenti del PCE l’inflazione supera il 3 %</h3>
-<p>Nel suo discorso al simposio di Jackson Hole (agosto 2026), il presidente della Fed Kevin Warsh ha sottolineato la persistente ampiezza delle pressioni sui prezzi facendo riferimento alle componenti del paniere PCE: a settembre 2026 il 48,6 % dei beni e servizi rilevati ha mostrato un incremento dei prezzi superiore al 3 % su base annua. Sebbene questo valore sia sceso per la prima volta da mesi sotto la soglia del 50 % (picco post-crisi Covid: circa il 77 %), rimane nettamente superiore al livello dei due decenni pre-crisi (media 2000–2019: 31,9 %). Su base semestrale (annualizzata), la quota di componenti con tassi di rincaro superiori al 3 % si è attestata recentemente al 44,6 %.</p>
-<div class="chart-wrapper">
-<a href="charts/it/us_pce_inflation_diffusion_it.svg" class="lightbox"><img id="img-us_pce_inflation_diffusion" src="charts/it/us_pce_inflation_diffusion_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('us_pce_inflation_diffusion', 'us_pce_inflation_diffusion.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="servizi-ed-energia-trainano-linflazione-negli-usa" class="level3">
-<h3 class="anchored" data-anchor-id="servizi-ed-energia-trainano-linflazione-negli-usa">Servizi ed energia trainano l’inflazione negli USA</h3>
-<p>Il rincaro dei servizi rimane il fattore trainante dominante dell’inflazione statunitense. Mentre il contributo dei prezzi alimentari rimane moderatamente positivo, il recente shock del prezzo del petrolio dispiega ora appieno i suoi effetti: il contributo dei prezzi dell’energia all’inflazione è ai massimi dal 2022 e torna a spingere visibilmente al rialzo il tasso generale.</p>
-<div class="chart-wrapper">
-<a href="charts/it/cpi_components_usa_it.svg" class="lightbox"><img id="img-cpi_components_usa" src="charts/it/cpi_components_usa_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('cpi_components_usa', 'cpi_components_usa.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="linflazione-supercore-usa-rimane-elevata" class="level3">
-<h3 class="anchored" data-anchor-id="linflazione-supercore-usa-rimane-elevata">L’inflazione supercore USA rimane elevata</h3>
-<p>La componente supercore è definita come l’indice dei prezzi dei servizi al netto dei costi energetici e abitativi. Sulla base dell’indice CPI, il tasso annuo di inflazione supercore a ottobre è salito a circa il 3,4 %. Misurata in base all’indice PCE, l’inflazione supercore a settembre si è attestata a circa il 3,6 %. Ciò dimostra che la pressione inflazionistica nel settore dei servizi rimane elevata anche escludendo i costi dell’alloggio.</p>
-<div class="chart-wrapper">
-<a href="charts/it/supercore_usa_it.svg" class="lightbox"><img id="img-supercore_usa" src="charts/it/supercore_usa_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('supercore_usa', 'supercore_usa.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="usa-i-canoni-di-locazione-potrebbero-tornare-ad-accelerare" class="level3">
-<h3 class="anchored" data-anchor-id="usa-i-canoni-di-locazione-potrebbero-tornare-ad-accelerare">USA: I canoni di locazione potrebbero tornare ad accelerare</h3>
-<p>I costi di locazione rappresentano un’ampia quota dei prezzi dei servizi nel CPI e sono inoltre fortemente correlati ai costi delle abitazioni occupate dai proprietari. Durante gli anni della pandemia l’indice Zillow sui nuovi canoni di locazione è stato un valido indicatore anticipatore dell’andamento dei canoni, poiché i contratti in essere reagiscono più lentamente. Attualmente l’indice Zillow segnala con circa il 2,9 % una crescita delle locazioni simile a quella dell’indice CPI, pari a circa il 3,0 %, evidenziando tuttavia una tendenza al rialzo da alcuni mesi.</p>
-<div class="chart-wrapper">
-<a href="charts/it/zillow_rent_it.svg" class="lightbox"><img id="img-zillow_rent" src="charts/it/zillow_rent_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('zillow_rent', 'zillow_rent.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="i-prezzi-ism-segnalano-una-persistente-pressione-inflazionistica" class="level3">
-<h3 class="anchored" data-anchor-id="i-prezzi-ism-segnalano-una-persistente-pressione-inflazionistica">I prezzi ISM segnalano una persistente pressione inflazionistica</h3>
-<p>L’indice dei prezzi nel PMI dei servizi ISM anticipa l’inflazione dei prezzi al consumo di circa sei mesi. A ottobre l’indice dei prezzi ISM si è mantenuto su un livello molto elevato pari a 73,0 punti, segnalando una persistente e forte pressione inflazionistica.</p>
-<div class="chart-wrapper">
-<a href="charts/it/ism_services_prices_it.svg" class="lightbox"><img id="img-ism_services_prices" src="charts/it/ism_services_prices_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('ism_services_prices', 'ism_services_prices.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-</section>
-<section id="zona-euro-e-aspettative" class="level2">
-<h2 class="anchored" data-anchor-id="zona-euro-e-aspettative">Zona euro e aspettative</h2>
-<section id="linflazione-nelleurozona-sale-al-4-il-tasso-core-rimane-stabile" class="level3">
-<h3 class="anchored" data-anchor-id="linflazione-nelleurozona-sale-al-4-il-tasso-core-rimane-stabile">L’inflazione nell’Eurozona sale al 4 %, il tasso core rimane stabile</h3>
-<p>A ottobre l’IPCA nell’Eurozona è ulteriormente salito al 4,0 % su base annua, mentre l’inflazione di fondo si è attestata al 2,5 %. L’andamento tra i paesi membri è risultato diviso: mentre l’inflazione in Italia è balzata con forza al 5,6 % e in Francia al 3,8 %, in Germania è scesa al 2,8 %.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">IPCA e Core</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Confronto Paesi</a></li></ul>
-<div class="tab-content">
-<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/hicp_core_ea_it.svg" class="lightbox"><img id="img-hicp_core_ea" src="charts/it/hicp_core_ea_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('hicp_core_ea', 'hicp_core_ea.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/hicp_countries_ea_it.svg" class="lightbox"><img id="img-hicp_countries_ea" src="charts/it/hicp_countries_ea_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('hicp_countries_ea', 'hicp_countries_ea.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="energia-e-servizi-trainano-linflazione-nelleurozona" class="level3">
-<h3 class="anchored" data-anchor-id="energia-e-servizi-trainano-linflazione-nelleurozona">Energia e servizi trainano l’inflazione nell’Eurozona</h3>
-<p>Fino alla fine del 2022 erano soprattutto i prezzi dell’energia e dei generi alimentari a contribuire all’inflazione. Attualmente il rincaro è guidato prevalentemente dall’aumento dei prezzi dei servizi e dell’energia.</p>
-<div class="chart-wrapper">
-<a href="charts/it/hicp_contributions_ea_it.svg" class="lightbox"><img id="img-hicp_contributions_ea" src="charts/it/hicp_contributions_ea_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('hicp_contributions_ea', 'hicp_contributions_ea.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-<section id="le-aspettative-di-inflazione-delle-famiglie-rimangono-elevate" class="level3">
-<h3 class="anchored" data-anchor-id="le-aspettative-di-inflazione-delle-famiglie-rimangono-elevate">Le aspettative di inflazione delle famiglie rimangono elevate</h3>
-<p>Secondo la stima preliminare del sondaggio del Michigan, a novembre le aspettative di inflazione dei consumatori statunitensi per i successivi dodici mesi sono scese dal 4,7 % al 4,3 %. Esse rimangono tuttavia nettamente superiori al livello antecedente l’inizio della guerra in Iran (3,4 %). La New York Fed ha riportato per settembre il 3,9 %. Nell’Area Euro le famiglie si attendevano a settembre, secondo la BCE, un’inflazione del 3,1 % per l’anno a venire e del 2,9 % per i tre anni successivi.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Zona Euro</a></li></ul>
-<div class="tab-content">
-<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
-<div class="chart-wrapper">
-<a href="charts/it/us_infl_expectations_it.svg" class="lightbox"><img id="img-us_infl_expectations" src="charts/it/us_infl_expectations_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('us_infl_expectations', 'us_infl_expectations.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
-<div class="chart-wrapper">
-<a href="charts/it/ea_infl_expectations_it.svg" class="lightbox"><img id="img-ea_infl_expectations" src="charts/it/ea_infl_expectations_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('ea_infl_expectations', 'ea_infl_expectations.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="la-fed-rinvia-nuovamente-il-ritorno-allobiettivo-di-inflazione" class="level3">
-<h3 class="anchored" data-anchor-id="la-fed-rinvia-nuovamente-il-ritorno-allobiettivo-di-inflazione">La Fed rinvia nuovamente il ritorno all’obiettivo di inflazione</h3>
-<p>La banca centrale statunitense (Fed) prevede che l’inflazione negli Stati Uniti raggiungerà nuovamente l’obiettivo del 2 % solo nel 2029. All’inizio dell’anno era stato previsto ancora il 2028. Dalla ripresa dell’inflazione nel 2021, la Fed è costretta a correggere le proprie stime anno dopo anno e a rinviare ulteriormente il raggiungimento dell’obiettivo.</p>
-<div class="chart-wrapper">
-<a href="charts/it/fed_inflation_forecast_it.svg" class="lightbox"><img id="img-fed_inflation_forecast" src="charts/it/fed_inflation_forecast_it.svg" class="chart-img"></a>
-<div class="chart-actions">
-<button class="btn-download" onclick="downloadChart('fed_inflation_forecast', 'fed_inflation_forecast.svg', 'svg')">
-Salva
-</button>
-</div>
-</div>
-</section>
-</section>
-<section id="politica-monetaria-e-tassi-di-interesse" class="level2">
-<h2 class="anchored" data-anchor-id="politica-monetaria-e-tassi-di-interesse">Politica monetaria e tassi di interesse</h2>
-<section id="i-mercati-dei-tassi-scontano-unulteriore-stretta-monetaria" class="level3">
-<h3 class="anchored" data-anchor-id="i-mercati-dei-tassi-scontano-unulteriore-stretta-monetaria">I mercati dei tassi scontano un’ulteriore stretta monetaria</h3>
-<p>I mercati dei futures scontano per la banca centrale statunitense (Fed) entro gennaio 2027 rialzi dei tassi di almeno 25 punti base. Entro luglio 2027 si attende una stretta complessiva di circa 50 punti base. In questo modo il tasso guida tornerebbe quasi sui livelli precedenti ai tagli dei tassi dello scorso anno. Per l’Area Euro vengono scontati entro luglio 2027 ulteriori rialzi dei tassi per complessivi ben 50 punti base, di cui circa 20 punti base entro gennaio 2027. Il livello dei tassi atteso in Europa rimane nettamente inferiore a quello degli Stati Uniti.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Fed (USA)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">BCE (Zona Euro)</a></li></ul>
-<div class="tab-content">
-<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/implied_fed_rates_it.svg" class="lightbox"><img id="img-implied_fed_rates" src="charts/it/implied_fed_rates_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -797,7 +444,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/implied_ecb_rates_it.svg" class="lightbox"><img id="img-implied_ecb_rates" src="charts/it/implied_ecb_rates_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -810,9 +457,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="i-tassi-reali-usa-rimangono-positivi" class="level3">
-<h3 class="anchored" data-anchor-id="i-tassi-reali-usa-rimangono-positivi">I tassi reali USA rimangono positivi</h3>
-<p>Il tasso reale è la differenza tra tasso nominale e inflazione (attesa). Mentre il tasso nominale è direttamente osservabile sul mercato, per l’inflazione attesa occorre ricorrere a una stima. A seconda dell’approccio prescelto, il tasso reale (atteso) per l’economia statunitense si colloca attualmente in territorio positivo tra lo 0,3 % e il 2,4 %. In alternativa, si può osservare sul mercato il rendimento dei titoli di Stato indicizzati all’inflazione (TIPS negli USA). Per una scadenza a due anni, il tasso reale è positivo da aprile 2022 e si attesta attualmente a circa il 2,2 %.</p>
+<section id="i-tassi-reali-usa-restano-positivi" class="level3">
+<h3 class="anchored" data-anchor-id="i-tassi-reali-usa-restano-positivi">I tassi reali USA restano positivi</h3>
+<p>Il tasso di interesse reale è la differenza tra il tasso nominale e l’inflazione (attesa). Mentre il tasso nominale è direttamente osservabile sul mercato, per l’inflazione attesa è necessario ricorrere a una stima. A seconda dell’approccio scelto, il tasso reale (atteso) per l’economia statunitense si colloca attualmente tra lo 0,3 % e il 2,0 %. In alternativa è possibile osservare sul mercato il rendimento dei titoli di Stato indicizzati all’inflazione (TIPS negli USA). Sulla scadenza a due anni il tasso reale è positivo da aprile 2022 e si attesta attualmente intorno al 2,8 %.</p>
 <div class="chart-wrapper">
 <a href="charts/it/us_real_rate_it.svg" class="lightbox"><img id="img-us_real_rate" src="charts/it/us_real_rate_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -822,23 +469,13 @@ Salva
 </div>
 </div>
 </section>
-</section>
-</section>
-<section id="economia-reale" class="level1">
-<h1>Economia reale</h1>
-<section id="economia-reale-1" class="level2 unlisted">
-<h2 class="unlisted anchored" data-anchor-id="economia-reale-1">Economia reale</h2>
-<p><img src="wachstum.png" class="feature-image nolightbox img-fluid"></p>
-</section>
-<section id="condizioni-di-finanziamento" class="level2">
-<h2 class="anchored" data-anchor-id="condizioni-di-finanziamento">Condizioni di finanziamento</h2>
 <section id="usa-ed-eurozona-costi-di-finanziamento-elevati-per-le-imprese" class="level3">
 <h3 class="anchored" data-anchor-id="usa-ed-eurozona-costi-di-finanziamento-elevati-per-le-imprese">USA ed Eurozona: costi di finanziamento elevati per le imprese</h3>
-<p>I costi di finanziamento per le imprese, sia negli USA sia nell’Area Euro, sono recentemente tornati a scendere dopo un marcato aumento. I rendimenti delle obbligazioni societarie a cinque anni hanno registrato una lieve flessione in entrambe le regioni, sia per i titoli AAA sia per quelli BBB, dopo essere fortemente aumentati nel corso dell’anno. Gli spread di rendimento tra le classi di merito creditizio sono rimasti ampiamente stabili.</p>
+<p>I rendimenti delle obbligazioni societarie a cinque anni restano su livelli elevati sia negli Stati Uniti sia nell’Eurozona. Negli USA sono tornati recentemente a salire leggermente, mentre nell’Eurozona sono diminuiti lievemente. I differenziali di rendimento sostanzialmente stabili tra le classi di merito creditizio indicano che gli spread di credito sono rimasti pressoché invariati.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">us_corp_yields</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">ez_corp_yields</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Zona Euro</a></li></ul>
 <div class="tab-content">
-<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/us_corp_yields_it.svg" class="lightbox"><img id="img-us_corp_yields" src="charts/it/us_corp_yields_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -848,7 +485,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/ez_corp_yields_it.svg" class="lightbox"><img id="img-ez_corp_yields" src="charts/it/ez_corp_yields_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -861,9 +498,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="i-tassi-sui-mutui-negli-usa-rimangono-su-livelli-elevati" class="level3">
-<h3 class="anchored" data-anchor-id="i-tassi-sui-mutui-negli-usa-rimangono-su-livelli-elevati">I tassi sui mutui negli USA rimangono su livelli elevati</h3>
-<p>Negli Stati Uniti i tassi sui mutui a 30 anni si mantengono su livelli elevati, attestandosi a fine ottobre a circa il 7,2 %. In Germania, al contrario, i tassi per i nuovi prestiti immobiliari residenziali sono rimasti ampiamente stabili a circa il 4,1 %. Gli elevati costi di finanziamento continuano a frenare la domanda sul mercato immobiliare residenziale statunitense.</p>
+<section id="i-tassi-sui-mutui-negli-usa-restano-elevati" class="level3">
+<h3 class="anchored" data-anchor-id="i-tassi-sui-mutui-negli-usa-restano-elevati">I tassi sui mutui negli USA restano elevati</h3>
+<p>Negli Stati Uniti i tassi sui mutui a 30 anni si muovono su livelli elevati e a fine novembre si attestavano intorno al 7,2 %. In Germania i tassi sui nuovi mutui per l’acquisto di abitazioni sono invece leggermente saliti di recente intorno al 4,3 %. Gli elevati costi di finanziamento continuano a frenare la domanda sul mercato immobiliare residenziale statunitense.</p>
 <div class="chart-wrapper">
 <a href="charts/it/us_de_mortgage_rates_it.svg" class="lightbox"><img id="img-us_de_mortgage_rates" src="charts/it/us_de_mortgage_rates_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -873,13 +510,13 @@ Salva
 </div>
 </div>
 </section>
-<section id="limpulso-del-credito-più-debole-segnala-un-rallentamento-della-domanda" class="level3">
-<h3 class="anchored" data-anchor-id="limpulso-del-credito-più-debole-segnala-un-rallentamento-della-domanda">L’impulso del credito più debole segnala un rallentamento della domanda</h3>
-<p>L’impulso del credito (la variazione del flusso di credito al settore privato in punti percentuali del PIL) è un valido indicatore anticipatore dell’andamento della domanda privata. Di recente è risultato leggermente positivo sia negli Stati Uniti sia nell’Area Euro, ma ha perso dinamismo. Poiché, soprattutto negli USA, il numero di banche con una crescente disponibilità a concedere prestiti sta diminuendo nettamente, ciò preannuncia a breve un impulso del credito negativo.</p>
+<section id="limpulso-creditizio-perde-slancio" class="level3">
+<h3 class="anchored" data-anchor-id="limpulso-creditizio-perde-slancio">L’impulso creditizio perde slancio</h3>
+<p>L’impulso creditizio (la variazione del flusso di credito al settore privato in punti percentuali del PIL) è un valido indicatore anticipatore dell’andamento della domanda privata. Di recente è risultato leggermente positivo sia negli Stati Uniti sia nell’Eurozona, perdendo tuttavia slancio. Poiché soprattutto negli USA il numero di banche disposte ad ampliare l’erogazione di credito è in netto calo, ciò lascia presagire un imminente impulso creditizio negativo. Allo stesso tempo, la pressione inflazionistica lascia scarso margine per un taglio dei tassi di riferimento.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Zona Euro</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Zona Euro</a></li></ul>
 <div class="tab-content">
-<div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/credit_impulse_usa_it.svg" class="lightbox"><img id="img-credit_impulse_usa" src="charts/it/credit_impulse_usa_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -889,7 +526,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/credit_impulse_ez_it.svg" class="lightbox"><img id="img-credit_impulse_ez" src="charts/it/credit_impulse_ez_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -903,11 +540,323 @@ Salva
 </div>
 </section>
 </section>
-<section id="consumi-privati-e-mercato-del-lavoro-usa" class="level2">
-<h2 class="anchored" data-anchor-id="consumi-privati-e-mercato-del-lavoro-usa">Consumi privati e mercato del lavoro USA</h2>
-<section id="i-nuovi-ordini-negli-usa-rimangono-su-livelli-elevati" class="level3">
-<h3 class="anchored" data-anchor-id="i-nuovi-ordini-negli-usa-rimangono-su-livelli-elevati">I nuovi ordini negli USA rimangono su livelli elevati</h3>
-<p>I nuovi ordini segnalano un momentum tuttora solido per l’economia statunitense. A ottobre i nuovi ordini nel settore manifatturiero si sono stabilizzati su livelli elevati a 55,5 punti. Nel settore dei servizi i nuovi ordini hanno registrato una flessione da 59,8 a 55,9 punti, rimanendo tuttavia chiaramente in territorio espansivo al di sopra della soglia di 50 punti.</p>
+<section id="la-pressione-inflazionistica-non-si-attenua" class="level1">
+<h1>La pressione inflazionistica non si attenua</h1>
+<div class="chapter-divider-media">
+<p><img src="street.png" class="feature-image nolightbox img-fluid"></p>
+</div>
+<section id="energia-e-geopolitica" class="level2">
+<h2 class="anchored" data-anchor-id="energia-e-geopolitica">Energia e geopolitica</h2>
+<section id="prezzi-del-petrolio-ancora-volatili" class="level3">
+<h3 class="anchored" data-anchor-id="prezzi-del-petrolio-ancora-volatili">Prezzi del petrolio ancora volatili</h3>
+<p>I prezzi del petrolio sono leggermente inferiori rispetto a un mese fa, ma restano volatili. Anche i prezzi a termine per consegne di petrolio a un anno rimangono nettamente superiori al livello precedente all’inizio della guerra in Iran. Nel 2022, dopo un rialzo altrettanto marcato, i futures sul petrolio si erano già in gran parte normalizzati in questa fase.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Curva Forward</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Studio Eventi</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/brent_forward_curve_it.svg" class="lightbox"><img id="img-brent_forward_curve" src="charts/it/brent_forward_curve_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('brent_forward_curve', 'brent_forward_curve.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/brent_event_study_it.svg" class="lightbox"><img id="img-brent_event_study" src="charts/it/brent_event_study_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('brent_event_study', 'brent_event_study.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="i-prezzi-europei-del-gas-restano-nettamente-elevati" class="level3">
+<h3 class="anchored" data-anchor-id="i-prezzi-europei-del-gas-restano-nettamente-elevati">I prezzi europei del gas restano nettamente elevati</h3>
+<p>L’Europa rimane fortemente dipendente dalle importazioni di petrolio e gas. Dopo un nuovo rialzo, i futures sul gas naturale olandese TTF a un mese sono recentemente tornati leggermente a scendere, ma restano ancora di circa il 160 % al di sopra del livello precedente all’inizio della guerra in Iran. Durante la crisi energetica del 2022 i prezzi europei del gas erano arrivati a triplicarsi; in quel periodo dell’anno, tuttavia, erano già calati sensibilmente dopo che la mancata offerta russa era stata in gran parte sostituita dalle importazioni di GNL.</p>
+<div class="chart-wrapper">
+<a href="charts/it/ttf_gas_it.svg" class="lightbox"><img id="img-ttf_gas" src="charts/it/ttf_gas_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('ttf_gas', 'ttf_gas.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="lenergia-più-cara-pesa-sul-potere-dacquisto" class="level3">
+<h3 class="anchored" data-anchor-id="lenergia-più-cara-pesa-sul-potere-dacquisto">L’energia più cara pesa sul potere d’acquisto</h3>
+<p>I prezzi dei generi alimentari e dell’energia vengono esclusi per analizzare la dinamica inflazionistica di fondo. Tuttavia, proprio questi prezzi sono determinanti per la percezione del potere d’acquisto e per il comportamento elettorale. Dopo il forte rialzo del 2021 i prezzi dell’energia erano inizialmente scesi, mentre quelli dei generi alimentari hanno continuato a salire. La guerra in Iran ha ora nuovamente spinto verso l’alto i costi energetici: negli Stati Uniti sono superiori del 19 % rispetto al livello precedente all’elezione di Trump (nov. 2024), nell’Eurozona del 18 %.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Zona Euro</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/us_cpi_en_it.svg" class="lightbox"><img id="img-us_cpi_en" src="charts/it/us_cpi_en_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('us_cpi_en', 'us_cpi_en.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/ea_hicp_en_it.svg" class="lightbox"><img id="img-ea_hicp_en" src="charts/it/ea_hicp_en_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('ea_hicp_en', 'ea_hicp_en.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="i-mercati-predittivi-non-attendono-una-rapida-riapertura-di-hormuz" class="level3">
+<h3 class="anchored" data-anchor-id="i-mercati-predittivi-non-attendono-una-rapida-riapertura-di-hormuz">I mercati predittivi non attendono una rapida riapertura di Hormuz</h3>
+<p>Una riapertura dello Stretto di Hormuz è decisiva per l’offerta petrolifera. Poiché fino a fine novembre non vi è stata alcuna apertura, i mercati predittivi scontano una riapertura entro fine dicembre con una probabilità di appena l’1 % circa. Entro dicembre 2027 la probabilità è soltanto del 30 %.</p>
+<div class="chart-wrapper">
+<a href="charts/it/hormuz_payoffs_it.svg" class="lightbox"><img id="img-hormuz_payoffs" src="charts/it/hormuz_payoffs_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('hormuz_payoffs', 'hormuz_payoffs.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+</section>
+<section id="usa-3" class="level2">
+<h2 class="anchored" data-anchor-id="usa-3">USA</h2>
+<section id="linflazione-usa-resta-elevata" class="level3">
+<h3 class="anchored" data-anchor-id="linflazione-usa-resta-elevata">L’inflazione USA resta elevata</h3>
+<p>A novembre il tasso di inflazione statunitense si è attestato come atteso al 3,7 % su base annua. L’inflazione di fondo (esclusi energia e generi alimentari) è stata pari al 2,9 %, anch’essa in linea con le attese di consenso di un sondaggio mensile di Bloomberg. Su base mensile i prezzi al consumo sono diminuiti dello 0,1 %, principalmente a causa del calo dei prezzi dell’energia. Per ottobre l’ufficio statistico BLS non aveva pubblicato dati tendenziali annui, poiché nell’ottobre 2025 la rilevazione dei prezzi non era stata effettuata a causa dello shutdown governativo.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">CPI Generale</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">CPI di Fondo</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/cpi_vs_expectations_usa_it.svg" class="lightbox"><img id="img-cpi_vs_expectations_usa" src="charts/it/cpi_vs_expectations_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('cpi_vs_expectations_usa', 'cpi_vs_expectations_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/core_cpi_vs_expectations_usa_it.svg" class="lightbox"><img id="img-core_cpi_vs_expectations_usa" src="charts/it/core_cpi_vs_expectations_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('core_cpi_vs_expectations_usa', 'core_cpi_vs_expectations_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="un-quadro-diverso-a-seconda-dellindicatore-di-inflazione" class="level3">
+<h3 class="anchored" data-anchor-id="un-quadro-diverso-a-seconda-dellindicatore-di-inflazione">Un quadro diverso a seconda dell’indicatore di inflazione</h3>
+<p>L’inflazione viene misurata tramite diversi indici: il CPI rileva i prezzi al consumo, l’indice PCE la spesa per consumi delle famiglie e il deflatore del PIL i prezzi di tutti i beni e servizi prodotti internamente. I tassi di rincaro di tutti e tre gli indicatori hanno raggiunto il picco a metà 2022. Nell’ottobre 2026 il tasso di inflazione dell’indice core PCE (esclusi energia e generi alimentari), preferito dalla Fed, si è attestato al 3,3 %. Il nuovo presidente della Fed Kevin Warsh tiene conto, tra l’altro, della «Trimmed-Mean Inflation», che esclude i rialzi e i ribassi di prezzo più estremi. Secondo questa misura, a ottobre l’inflazione si è collocata tra il 2,4 % e il 2,9 %, a seconda della fonte e del metodo di calcolo.</p>
+<div class="chart-wrapper">
+<a href="charts/it/pce_cpi_deflator_usa_it.svg" class="lightbox"><img id="img-pce_cpi_deflator_usa" src="charts/it/pce_cpi_deflator_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('pce_cpi_deflator_usa', 'pce_cpi_deflator_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="usa-pressione-inflazionistica-diffusa" class="level3">
+<h3 class="anchored" data-anchor-id="usa-pressione-inflazionistica-diffusa">USA: pressione inflazionistica diffusa</h3>
+<p>Nel suo intervento al simposio di Jackson Hole (agosto 2026), il presidente della Fed Kevin Warsh ha sottolineato la persistente ampiezza della spinta ai prezzi, richiamando le componenti del paniere PCE: nell’ottobre 2026 il 51,4 % dei beni e servizi rilevati ha registrato un aumento dei prezzi superiore al 3 % su base annua. Su un orizzonte di sei mesi (annualizzato), la quota di componenti con tassi di rincaro superiori al 3 % si è attestata di recente al 45,8 %.</p>
+<div class="chart-wrapper">
+<a href="charts/it/us_pce_inflation_diffusion_it.svg" class="lightbox"><img id="img-us_pce_inflation_diffusion" src="charts/it/us_pce_inflation_diffusion_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('us_pce_inflation_diffusion', 'us_pce_inflation_diffusion.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="servizi-ed-energia-trainano-linflazione-usa" class="level3">
+<h3 class="anchored" data-anchor-id="servizi-ed-energia-trainano-linflazione-usa">Servizi ed energia trainano l’inflazione USA</h3>
+<p>Il rincaro dei servizi resta il principale motore dell’inflazione statunitense e a novembre è ulteriormente aumentato. Allo stesso tempo, il contributo inflazionistico dei prezzi dell’energia rimane nettamente elevato nonostante un lieve allentamento a novembre, mentre i generi alimentari continuano a fornire un contributo moderatamente positivo.</p>
+<div class="chart-wrapper">
+<a href="charts/it/cpi_components_usa_it.svg" class="lightbox"><img id="img-cpi_components_usa" src="charts/it/cpi_components_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('cpi_components_usa', 'cpi_components_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="linflazione-supercore-usa-resta-elevata" class="level3">
+<h3 class="anchored" data-anchor-id="linflazione-supercore-usa-resta-elevata">L’inflazione supercore USA resta elevata</h3>
+<p>La supercore è definita come l’indice dei prezzi dei servizi al netto di energia e costi abitativi. Sulla base dell’indice CPI, il tasso tendenziale annuo dell’inflazione supercore è ulteriormente salito a novembre intorno al 3,8 %. Misurata sull’indice PCE, a ottobre l’inflazione supercore si è attestata intorno al 3,7 %. Ciò dimostra che la pressione inflazionistica nel settore dei servizi rimane elevata anche al netto dei costi abitativi.</p>
+<div class="chart-wrapper">
+<a href="charts/it/supercore_usa_it.svg" class="lightbox"><img id="img-supercore_usa" src="charts/it/supercore_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('supercore_usa', 'supercore_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="usa-gli-affitti-potrebbero-tornare-a-crescere-più-rapidamente" class="level3">
+<h3 class="anchored" data-anchor-id="usa-gli-affitti-potrebbero-tornare-a-crescere-più-rapidamente">USA: gli affitti potrebbero tornare a crescere più rapidamente</h3>
+<p>Durante gli anni della pandemia l’indice Zillow degli affitti per i nuovi contratti è stato un valido indicatore anticipatore dell’andamento degli affitti nel CPI. Entrambi gli indici si attestano attualmente intorno al 3 %. Tuttavia, l’indice Zillow è tornato a salire da alcuni mesi, il che potrebbe preannunciare un nuovo aumento degli affitti.</p>
+<div class="chart-wrapper">
+<a href="charts/it/zillow_rent_it.svg" class="lightbox"><img id="img-zillow_rent" src="charts/it/zillow_rent_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('zillow_rent', 'zillow_rent.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="i-prezzi-ism-segnalano-una-pressione-inflazionistica-persistente" class="level3">
+<h3 class="anchored" data-anchor-id="i-prezzi-ism-segnalano-una-pressione-inflazionistica-persistente">I prezzi ISM segnalano una pressione inflazionistica persistente</h3>
+<p>L’indice dei prezzi nell’ISM PMI dei servizi, un indice dei direttori agli acquisti per il settore dei servizi pubblicato dall’Institute for Supply Management (ISM) statunitense, anticipa di circa sei mesi l’inflazione dei prezzi al consumo. A novembre l’indice ISM dei prezzi è leggermente sceso, restando tuttavia su un livello elevato, il che indica una pressione inflazionistica persistentemente alta.</p>
+<div class="chart-wrapper">
+<a href="charts/it/ism_services_prices_it.svg" class="lightbox"><img id="img-ism_services_prices" src="charts/it/ism_services_prices_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('ism_services_prices', 'ism_services_prices.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="la-fed-rivede-leggermente-al-rialzo-le-previsioni-di-inflazione" class="level3">
+<h3 class="anchored" data-anchor-id="la-fed-rivede-leggermente-al-rialzo-le-previsioni-di-inflazione">La Fed rivede leggermente al rialzo le previsioni di inflazione</h3>
+<p>A dicembre la banca centrale statunitense Fed ha nuovamente rivisto al rialzo le proprie previsioni di inflazione per il 2027 e il 2028 e prevede ora un ritorno all’obiettivo del 2 % soltanto nel 2029. All’inizio dell’anno era stato ancora previsto il 2028. Dalla ripresa dell’inflazione nel 2021 la Fed è stata costretta più volte ad alzare le proprie proiezioni e a rinviare il raggiungimento del target.</p>
+<div class="chart-wrapper">
+<a href="charts/it/fed_inflation_forecast_it.svg" class="lightbox"><img id="img-fed_inflation_forecast" src="charts/it/fed_inflation_forecast_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('fed_inflation_forecast', 'fed_inflation_forecast.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+</section>
+<section id="eurozona-e-aspettative" class="level2">
+<h2 class="anchored" data-anchor-id="eurozona-e-aspettative">Eurozona e aspettative</h2>
+<section id="eurozona-linflazione-resta-elevata" class="level3">
+<h3 class="anchored" data-anchor-id="eurozona-linflazione-resta-elevata">Eurozona: l’inflazione resta elevata</h3>
+<p>A novembre i prezzi al consumo sono aumentati del 3,7 % su base annua. L’inflazione di fondo, esclusi energia e generi alimentari, si è attestata al 2,4 %. L’andamento negli Stati membri è stato eterogeneo: mentre in Italia l’inflazione è rimasta al 5,6 %, in Francia è scesa al 3,2 % e in Germania al 2,7 %.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">IPCA e Core</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Confronto Paesi</a></li></ul>
+<div class="tab-content">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/hicp_core_ea_it.svg" class="lightbox"><img id="img-hicp_core_ea" src="charts/it/hicp_core_ea_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('hicp_core_ea', 'hicp_core_ea.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/hicp_countries_ea_it.svg" class="lightbox"><img id="img-hicp_countries_ea" src="charts/it/hicp_countries_ea_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('hicp_countries_ea', 'hicp_countries_ea.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="eurozona-energia-e-servizi-trainano-linflazione" class="level3">
+<h3 class="anchored" data-anchor-id="eurozona-energia-e-servizi-trainano-linflazione">Eurozona: energia e servizi trainano l’inflazione</h3>
+<p>Fino alla fine del 2022 sono stati soprattutto i prezzi dell’energia e dei generi alimentari a contribuire all’inflazione. Attualmente il rincaro è nuovamente trainato dall’aumento dei prezzi dei servizi e dell’energia.</p>
+<div class="chart-wrapper">
+<a href="charts/it/hicp_contributions_ea_it.svg" class="lightbox"><img id="img-hicp_contributions_ea" src="charts/it/hicp_contributions_ea_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('hicp_contributions_ea', 'hicp_contributions_ea.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="le-aspettative-di-inflazione-delle-famiglie-restano-elevate" class="level3">
+<h3 class="anchored" data-anchor-id="le-aspettative-di-inflazione-delle-famiglie-restano-elevate">Le aspettative di inflazione delle famiglie restano elevate</h3>
+<p>Secondo l’indagine dell’Università del Michigan, a dicembre le aspettative di inflazione dei consumatori statunitensi per i prossimi dodici mesi sono scese dal 3,7 % al 3,5 %. La Fed di New York ha rilevato per ottobre il 3,9 %. Nell’Eurozona, secondo la BCE, a ottobre le famiglie si attendevano un’inflazione del 3,5 % per l’anno successivo e del 3,0 % per i prossimi tre anni.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">USA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Zona Euro</a></li></ul>
+<div class="tab-content">
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/us_infl_expectations_it.svg" class="lightbox"><img id="img-us_infl_expectations" src="charts/it/us_infl_expectations_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('us_infl_expectations', 'us_infl_expectations.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/ea_infl_expectations_it.svg" class="lightbox"><img id="img-ea_infl_expectations" src="charts/it/ea_infl_expectations_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('ea_infl_expectations', 'ea_infl_expectations.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="leconomia-finora-tiene" class="level1">
+<h1>L’economia finora tiene</h1>
+<div class="chapter-divider-media">
+<p><img src="wachstum.png" class="feature-image nolightbox img-fluid"></p>
+</div>
+<section id="panoramica" class="level2">
+<h2 class="anchored" data-anchor-id="panoramica">Panoramica</h2>
+<section id="gli-usa-perdono-slancio-leurozona-resta-stabile" class="level3">
+<h3 class="anchored" data-anchor-id="gli-usa-perdono-slancio-leurozona-resta-stabile">Gli USA perdono slancio, l’Eurozona resta stabile</h3>
+<p>A novembre il clima economico negli Stati Uniti e nell’Eurozona è rimasto in territorio espansivo. L’indice dei direttori agli acquisti (PMI) si è attestato negli USA a 53,7, su un livello inferiore rispetto ai due mesi precedenti. Nell’Eurozona il PMI è rimasto stabile a 51,9. In Cina il quadro è rimasto diviso: il PMI ufficiale NBS è salito a 50,0, raggiungendo la soglia neutrale, mentre il RatingDog PMI privato, focalizzato sulle imprese esportatrici, si è mantenuto in territorio positivo a 52,3.</p>
+<div class="chart-wrapper">
+<a href="charts/it/pmis_global_it.svg" class="lightbox"><img id="img-pmis_global" src="charts/it/pmis_global_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('pmis_global', 'pmis_global.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+</section>
+<section id="usa-5" class="level2">
+<h2 class="anchored" data-anchor-id="usa-5">USA</h2>
+<section id="i-consumi-restano-il-principale-pilastro-della-crescita-negli-usa" class="level3">
+<h3 class="anchored" data-anchor-id="i-consumi-restano-il-principale-pilastro-della-crescita-negli-usa">I consumi restano il principale pilastro della crescita negli USA</h3>
+<p>Nel terzo trimestre del 2026 il PIL reale statunitense è cresciuto, dopo una revisione, del 2,3 % su base annua. I consumi privati sono stati il principale motore della crescita, con un contributo di 1,8 punti percentuali. Gli investimenti legati all’IA in hardware e software hanno contribuito per 1,02 punti percentuali, mentre tutti gli altri investimenti hanno apportato solo 0,17 punti percentuali alla crescita. Al contempo, le esportazioni nette hanno penalizzato la crescita di 1,15 punti percentuali. La crescita resta quindi fortemente dipendente dai consumi privati e da pochi ambiti di investimento.</p>
+<div class="chart-wrapper">
+<a href="charts/it/us_gdp_contributions_it.svg" class="lightbox"><img id="img-us_gdp_contributions" src="charts/it/us_gdp_contributions_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('us_gdp_contributions', 'us_gdp_contributions.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="i-nuovi-ordini-usa-restano-su-livelli-elevati" class="level3">
+<h3 class="anchored" data-anchor-id="i-nuovi-ordini-usa-restano-su-livelli-elevati">I nuovi ordini USA restano su livelli elevati</h3>
+<p>I nuovi ordini segnalano una domanda statunitense tuttora robusta. A novembre il relativo indice ISM nel settore manifatturiero si è attestato a 56,9 punti. Nel settore dei servizi è salito da 55,9 a 61,9 punti. La domanda resta pertanto un importante sostegno per la congiuntura statunitense.</p>
 <div class="chart-wrapper">
 <a href="charts/it/pmis_usa_orders_it.svg" class="lightbox"><img id="img-pmis_usa_orders" src="charts/it/pmis_usa_orders_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -917,9 +866,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="il-settore-dei-servizi-usa-rallenta-leggermente" class="level3">
-<h3 class="anchored" data-anchor-id="il-settore-dei-servizi-usa-rallenta-leggermente">Il settore dei servizi USA rallenta leggermente</h3>
-<p>La situazione aziendale del settore dei servizi negli Stati Uniti è leggermente meno dinamica rispetto al mese precedente. L’indice dei responsabili degli acquisti è sceso da 58,8 a 56,1 punti, ma continua a segnalare una solida espansione e, insieme ai robusti nuovi ordini dell’industria, sostiene le prospettive generali.</p>
+<section id="il-settore-dei-servizi-usa-rallenta" class="level3">
+<h3 class="anchored" data-anchor-id="il-settore-dei-servizi-usa-rallenta">Il settore dei servizi USA rallenta</h3>
+<p>Il clima economico del settore dei servizi negli Stati Uniti è invece meno dinamico rispetto al mese precedente. L’indice dei direttori agli acquisti è sceso da 56,1 a 53,8, rimanendo tuttavia al di sopra della soglia di espansione di 50. Anche il PMI del settore manifatturiero è leggermente diminuito.</p>
 <div class="chart-wrapper">
 <a href="charts/it/pmis_usa_sectors_it.svg" class="lightbox"><img id="img-pmis_usa_sectors" src="charts/it/pmis_usa_sectors_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -929,9 +878,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="le-vendite-al-dettaglio-negli-usa-continuano-a-salire" class="level3">
-<h3 class="anchored" data-anchor-id="le-vendite-al-dettaglio-negli-usa-continuano-a-salire">Le vendite al dettaglio negli USA continuano a salire</h3>
-<p>Le vendite al dettaglio negli Stati Uniti continuano a crescere in modo solido. La media a 4 settimane dell’indice Johnson Redbook si è attestata a un robusto 9,8 % rispetto all’anno precedente (con picchi settimanali fino al 10,4 %), evidenziando la persistente solidità dei consumi nominali delle famiglie statunitensi.</p>
+<section id="le-vendite-al-dettaglio-usa-continuano-a-salire" class="level3">
+<h3 class="anchored" data-anchor-id="le-vendite-al-dettaglio-usa-continuano-a-salire">Le vendite al dettaglio USA continuano a salire</h3>
+<p>Le vendite al dettaglio negli Stati Uniti continuano a crescere solidamente. L’indice Johnson Redbook è aumentato nella media a 4 settimane dell’11,0 % su base annua, segnalando consumi nominali delle famiglie statunitensi ancora robusti. Le vendite al dettaglio ufficiali seguono l’indice Johnson Redbook e a ottobre sono aumentate del 6,8 % rispetto all’anno precedente.</p>
 <div class="chart-wrapper">
 <a href="charts/it/retail_sales_usa_it.svg" class="lightbox"><img id="img-retail_sales_usa" src="charts/it/retail_sales_usa_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -941,9 +890,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="il-tasso-di-risparmio-usa-scende" class="level3">
-<h3 class="anchored" data-anchor-id="il-tasso-di-risparmio-usa-scende">Il tasso di risparmio USA scende</h3>
-<p>Il tasso di risparmio delle famiglie statunitensi si è attestato in media al 5,2 % tra il 2000 e il 2019. Dopo la recente revisione dei dati, a luglio il tasso di risparmio non è stato pari al 3 % come precedentemente stimato, bensì nettamente superiore al 4,5 %. Il tasso di risparmio era stato sottostimato a partire dal 2022. Il consumatore statunitense disponeva quindi di riserve finanziarie maggiori rispetto a quanto ipotizzato. Di recente, tuttavia, il tasso di risparmio si è indebolito, scendendo a settembre 2026 al 3,8 % (dopo il 4,0 % di agosto).</p>
+<section id="il-tasso-di-risparmio-usa-torna-a-salire-leggermente" class="level3">
+<h3 class="anchored" data-anchor-id="il-tasso-di-risparmio-usa-torna-a-salire-leggermente">Il tasso di risparmio USA torna a salire leggermente</h3>
+<p>Tra il 2000 e il 2019 il tasso di risparmio delle famiglie statunitensi si è attestato in media al 5,2 %. In seguito alla recente revisione dei dati, a luglio il tasso di risparmio non era pari al 3 % come ritenuto, bensì nettamente più elevato al 4,5 %. Dal 2022 il tasso di risparmio era stato sottostimato: il consumatore statunitense disponeva dunque di un cuscinetto finanziario maggiore del previsto. Di recente il tasso di risparmio si è nuovamente ripreso leggermente, salendo nell’ottobre 2026 al 4,1 % (dopo il 3,6 % di settembre). Un cuscinetto finanziario più ampio non implica tuttavia automaticamente maggiori consumi.</p>
 <div class="chart-wrapper">
 <a href="charts/it/savings_rate_usa_vintage_it.svg" class="lightbox"><img id="img-savings_rate_usa_vintage" src="charts/it/savings_rate_usa_vintage_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -953,13 +902,13 @@ Salva
 </div>
 </div>
 </section>
-<section id="usa-le-ricerche-google-indicano-un-comportamento-di-consumo-più-cauto" class="level3">
-<h3 class="anchored" data-anchor-id="usa-le-ricerche-google-indicano-un-comportamento-di-consumo-più-cauto">USA: Le ricerche Google indicano un comportamento di consumo più cauto</h3>
-<p>Spesso i consumi iniziano con una ricerca su Internet. Pertanto, i dati delle ricerche online rappresentano un valido indicatore anticipatore per i consumi privati. Nelle ultime settimane l’intensità di ricerca per il termine «ristorante» negli Stati Uniti si è collocata leggermente al di sotto della media degli anni 2021-2024, dopo essere stata in precedenza più elevata. I termini della categoria «viaggi» risultano da marzo leggermente meno cercati rispetto alla media degli anni 2021-2024.</p>
+<section id="usa-le-ricerche-su-google-indicano-un-comportamento-di-consumo-più-prudente" class="level3">
+<h3 class="anchored" data-anchor-id="usa-le-ricerche-su-google-indicano-un-comportamento-di-consumo-più-prudente">USA: le ricerche su Google indicano un comportamento di consumo più prudente</h3>
+<p>I dati sulle ricerche online possono fornire prime indicazioni sul comportamento dei consumatori. Negli Stati Uniti l’intensità delle ricerche per «Ristorante» si è attestata di recente leggermente al di sotto della media del periodo 2021-2024. Anche per i termini della categoria «Viaggi» le ricerche sono inferiori rispetto al periodo di riferimento da marzo. Ciò potrebbe indicare un comportamento di consumo più prudente.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">Ristoranti</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Viaggi</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">Ristoranti</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Viaggi</a></li></ul>
 <div class="tab-content">
-<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
+<div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/google_trends_restaurant_us_it.svg" class="lightbox"><img id="img-google_trends_restaurant_us" src="charts/it/google_trends_restaurant_us_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -969,7 +918,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
+<div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/google_trends_travel_us_it.svg" class="lightbox"><img id="img-google_trends_travel_us" src="charts/it/google_trends_travel_us_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -982,13 +931,13 @@ Salva
 </div>
 </div>
 </section>
-<section id="la-fiducia-dei-consumatori-usa-rimane-debole" class="level3">
-<h3 class="anchored" data-anchor-id="la-fiducia-dei-consumatori-usa-rimane-debole">La fiducia dei consumatori USA rimane debole</h3>
-<p>La fiducia dei consumatori americani rimane in media pessimista. Il Consumer Confidence Index del Conference Board si colloca sui livelli della crisi del coronavirus. L’indice di fiducia dei consumatori dell’Università del Michigan staziona su valori riscontrabili altrimenti solo durante le recessioni. Come di consueto, i sostenitori del partito all’opposizione sono nettamente più pessimisti. I repubblicani sono invece rimasti ottimisti, pur essendo diventati più pessimisti dall’inizio della guerra in Iran.</p>
+<section id="la-fiducia-dei-consumatori-usa-resta-debole" class="level3">
+<h3 class="anchored" data-anchor-id="la-fiducia-dei-consumatori-usa-resta-debole">La fiducia dei consumatori USA resta debole</h3>
+<p>Il clima di fiducia dei consumatori americani resta in media pessimista. Il Consumer Confidence Index del Conference Board si colloca sui livelli della crisi pandemica. Il Consumer Sentiment Index dell’Università del Michigan rimane su valori che si registrano solitamente solo nelle recessioni. Come di consueto, i sostenitori del partito di opposizione sono nettamente più pessimisti. I Democratici sono diventati leggermente più ottimisti dopo le elezioni di medio termine a loro favorevoli. Il mercato del lavoro resta tuttavia relativamente stabile.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">Fiducia</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">Appartenenza Politica</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">Fiducia</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Appartenenza Politica</a></li></ul>
 <div class="tab-content">
-<div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
+<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/consumer_conf_usa_it.svg" class="lightbox"><img id="img-consumer_conf_usa" src="charts/it/consumer_conf_usa_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -998,7 +947,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
+<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/umich_partisan_it.svg" class="lightbox"><img id="img-umich_partisan" src="charts/it/umich_partisan_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1011,9 +960,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="la-crescita-delloccupazione-usa-si-stabilizza-su-livelli-moderati" class="level3">
-<h3 class="anchored" data-anchor-id="la-crescita-delloccupazione-usa-si-stabilizza-su-livelli-moderati">La crescita dell’occupazione USA si stabilizza su livelli moderati</h3>
-<p>A ottobre il numero di posti di lavoro nel settore privato non agricolo è aumentato dello 0,6 % su base annua secondo il rapporto ADP. I dati del Bureau of Labor Statistics (BLS) hanno evidenziato una crescita annua dello 0,7 %, nettamente superiore alle attese. Il mercato del lavoro statunitense rimane stabile, ma la creazione di posti di lavoro procede ormai più lentamente rispetto agli anni tra la crisi finanziaria e la pandemia.</p>
+<section id="la-crescita-delloccupazione-usa-resta-moderata" class="level3">
+<h3 class="anchored" data-anchor-id="la-crescita-delloccupazione-usa-resta-moderata">La crescita dell’occupazione USA resta moderata</h3>
+<p>A novembre il numero di posti di lavoro nel settore privato non agricolo è cresciuto dello 0,6 % su base annua secondo il rapporto ADP. Anche i dati del Bureau of Labor Statistics (BLS) hanno registrato una crescita annua dello 0,6 %, nettamente inferiore alle attese. Tale dato sarà tuttavia rivisto ancora due volte. Il mercato del lavoro statunitense rimane stabile, ma la crescita dell’occupazione procede ormai più lentamente rispetto agli anni compresi tra la crisi finanziaria e la crisi pandemica.</p>
 <div class="chart-wrapper">
 <a href="charts/it/adp_bls_comparison_it.svg" class="lightbox"><img id="img-adp_bls_comparison" src="charts/it/adp_bls_comparison_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1023,13 +972,13 @@ Salva
 </div>
 </div>
 </section>
-<section id="usa-licenziamenti-e-richieste-iniziali-di-sussidio-su-livelli-bassi" class="level3">
-<h3 class="anchored" data-anchor-id="usa-licenziamenti-e-richieste-iniziali-di-sussidio-su-livelli-bassi">USA: Licenziamenti e richieste iniziali di sussidio su livelli bassi</h3>
-<p>A ottobre i tagli occupazionali annunciati secondo Challenger si sono attestati su un livello contenuto pari a circa 44.000. Al contempo, le richieste settimanali iniziali di sussidi di disoccupazione sono scese a fine ottobre a circa 189.000, confermando la solida tenuta del mercato del lavoro statunitense.</p>
+<section id="usa-richieste-di-sussidio-basse-aumentano-i-licenziamenti-annunciati" class="level3">
+<h3 class="anchored" data-anchor-id="usa-richieste-di-sussidio-basse-aumentano-i-licenziamenti-annunciati">USA: richieste di sussidio basse, aumentano i licenziamenti annunciati</h3>
+<p>A novembre i tagli di posti di lavoro annunciati secondo Challenger sono saliti a circa 75.000. Allo stesso tempo, le richieste settimanali iniziali di sussidio di disoccupazione sono scese a fine novembre intorno a 181.000, indicando un mercato del lavoro statunitense ancora lievemente teso.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">Licenziamenti</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">Richieste Iniziali</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">Licenziamenti</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">Richieste Iniziali</a></li></ul>
 <div class="tab-content">
-<div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
+<div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div class="chart-wrapper">
 <a href="charts/it/us_layoffs_sectors_it.svg" class="lightbox"><img id="img-us_layoffs_sectors" src="charts/it/us_layoffs_sectors_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1039,7 +988,7 @@ Salva
 </div>
 </div>
 </div>
-<div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
+<div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
 <div class="chart-wrapper">
 <a href="charts/it/us_jobless_it.svg" class="lightbox"><img id="img-us_jobless" src="charts/it/us_jobless_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1052,9 +1001,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="il-mercato-del-lavoro-usa-è-meno-teso" class="level3">
-<h3 class="anchored" data-anchor-id="il-mercato-del-lavoro-usa-è-meno-teso">Il mercato del lavoro USA è meno teso</h3>
-<p>La curva di Beveridge mostra la relazione tra il tasso di posti vacanti – i posti di lavoro vacanti in rapporto alla somma dei posti occupati e vacanti – e il tasso di disoccupazione. Con la crisi del coronavirus la curva si era spostata verso l’esterno, poiché a causa delle misure politiche la disoccupazione era rimasta elevata nonostante i numerosi posti disponibili. Le rigidità si sono riassorbite e la curva di Beveridge è tornata ai livelli antecedenti la crisi del coronavirus. La situazione sul mercato del lavoro statunitense si è quindi normalizzata.</p>
+<section id="il-mercato-del-lavoro-usa-si-è-normalizzato" class="level3">
+<h3 class="anchored" data-anchor-id="il-mercato-del-lavoro-usa-si-è-normalizzato">Il mercato del lavoro USA si è normalizzato</h3>
+<p>La curva di Beveridge rappresenta la relazione tra il tasso di posti vacanti e il tasso di disoccupazione. Durante la crisi pandemica si era spostata nettamente verso l’esterno. Nel frattempo è tornata in gran parte nell’area precedente alla pandemia. Il rapporto tra posti vacanti e disoccupazione si è quindi normalizzato.</p>
 <div class="chart-wrapper">
 <a href="charts/it/labor_force_usa_it.svg" class="lightbox"><img id="img-labor_force_usa" src="charts/it/labor_force_usa_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1064,9 +1013,33 @@ Salva
 </div>
 </div>
 </section>
-<section id="usa-crescita-salariale-omogenea-in-tutti-i-quartili-di-reddito" class="level3">
-<h3 class="anchored" data-anchor-id="usa-crescita-salariale-omogenea-in-tutti-i-quartili-di-reddito">USA: Crescita salariale omogenea in tutti i quartili di reddito</h3>
-<p>A settembre le retribuzioni orarie negli Stati Uniti sono aumentate in media del 3,7 %. Nel quartile salariale più basso sono cresciute del 3,4 %, a un ritmo leggermente più lento rispetto al mese precedente, mentre nel quartile più alto sono rimaste invariate al 3,8 %. Complessivamente, gli incrementi salariali in tutti e quattro i quartili oscillano tra il 3,4 % e il 4,0 %.</p>
+<section id="usa-offerta-di-lavoro-in-calo" class="level3">
+<h3 class="anchored" data-anchor-id="usa-offerta-di-lavoro-in-calo">USA: offerta di lavoro in calo</h3>
+<p>L’offerta di lavoro negli Stati Uniti ristagna dall’autunno 2024. Un adeguamento metodologico ha aumentato la forza lavoro nel gennaio 2025 di 2,1 milioni di persone. Una nuova serie ricalcolata retroattivamente (gialla) evidenzia che la crescita si era già interrotta nell’autunno 2024. Con la politica migratoria più restrittiva di Donald Trump l’offerta di lavoro è diminuita.</p>
+<div class="chart-wrapper">
+<a href="charts/it/labor_supply_usa_it.svg" class="lightbox"><img id="img-labor_supply_usa" src="charts/it/labor_supply_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('labor_supply_usa', 'labor_supply_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="usa-aumentano-le-ore-lavorate-settimanali-nellindustria" class="level3">
+<h3 class="anchored" data-anchor-id="usa-aumentano-le-ore-lavorate-settimanali-nellindustria">USA: aumentano le ore lavorate settimanali nell’industria</h3>
+<p>La durata media settimanale del lavoro nel settore manifatturiero è considerata un classico indicatore anticipatore della congiuntura statunitense, poiché le imprese riducono innanzitutto le ore lavorate prima di procedere ai licenziamenti. Dal 2023 sono in aumento e nel novembre 2026 si sono attestate a 41,9 ore, nettamente al di sopra della tendenza di lungo periodo.</p>
+<div class="chart-wrapper">
+<a href="charts/it/avg_hours_mfg_usa_it.svg" class="lightbox"><img id="img-avg_hours_mfg_usa" src="charts/it/avg_hours_mfg_usa_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('avg_hours_mfg_usa', 'avg_hours_mfg_usa.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="usa-crescita-salariale-analoga-in-tutti-i-quartili-di-reddito" class="level3">
+<h3 class="anchored" data-anchor-id="usa-crescita-salariale-analoga-in-tutti-i-quartili-di-reddito">USA: crescita salariale analoga in tutti i quartili di reddito</h3>
+<p>A settembre i salari orari negli Stati Uniti sono cresciuti in media del 3,7 %. Nel quartile salariale più basso sono aumentati del 3,4 %, leggermente più lentamente rispetto al mese precedente, e nel quartile più alto in misura invariata del 3,8 %. Nel complesso gli incrementi salariali si collocano tra il 3,4 % e il 4,0 % in tutti e quattro i quartili.</p>
 <div class="chart-wrapper">
 <a href="charts/it/us_wages_q_it.svg" class="lightbox"><img id="img-us_wages_q" src="charts/it/us_wages_q_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1077,11 +1050,11 @@ Salva
 </div>
 </section>
 </section>
-<section id="zona-euro-3" class="level2">
-<h2 class="anchored" data-anchor-id="zona-euro-3">Zona euro</h2>
-<section id="eurozona-il-momentum-rallenta" class="level3">
-<h3 class="anchored" data-anchor-id="eurozona-il-momentum-rallenta">Eurozona: Il momentum rallenta</h3>
-<p>Nell’Eurozona il settore dei servizi sostiene la congiuntura, ma perde dinamismo. Al contempo, il PMI del settore manifatturiero si è mantenuto a 52,7, rimanendo nettamente al di sopra della soglia neutrale di 50 punti.</p>
+<section id="eurozona" class="level2">
+<h2 class="anchored" data-anchor-id="eurozona">Eurozona</h2>
+<section id="eurozona-la-dinamica-si-indebolisce" class="level3">
+<h3 class="anchored" data-anchor-id="eurozona-la-dinamica-si-indebolisce">Eurozona: la dinamica si indebolisce</h3>
+<p>Nell’Eurozona il settore dei servizi sostiene la congiuntura, ma perde slancio. Al contempo, il PMI del settore manifatturiero, pari a 53,0, è rimasto nettamente al di sopra della soglia neutrale di 50 punti.</p>
 <div class="chart-wrapper">
 <a href="charts/it/pmis_ez_sectors_it.svg" class="lightbox"><img id="img-pmis_ez_sectors" src="charts/it/pmis_ez_sectors_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1091,9 +1064,38 @@ Salva
 </div>
 </div>
 </section>
-<section id="clima-economico-brillante-in-spagna" class="level3">
-<h3 class="anchored" data-anchor-id="clima-economico-brillante-in-spagna">Clima economico brillante in Spagna</h3>
-<p>In Spagna e in Italia la situazione aziendale è rimasta espansiva a ottobre. In Spagna il PMI composito si è attestato su livelli elevati a 56,2 punti, continuando a essere fortemente sostenuto dal settore dei servizi (57,2). In Italia il momentum ha registrato un moderato rallentamento a 50,8 punti, sostenuto dai servizi (52,0 punti), mentre l’industria è scesa in territorio negativo a 49,4 punti.</p>
+<section id="la-germania-continua-a-riprendersi-la-francia-no" class="level3">
+<h3 class="anchored" data-anchor-id="la-germania-continua-a-riprendersi-la-francia-no">La Germania continua a riprendersi, la Francia no</h3>
+<p>In Germania il clima economico migliora, mentre in Francia continua a peggiorare. In Germania il PMI Composite si è attestato a 55,9; al miglioramento hanno contribuito l’aumento dei nuovi ordini dall’estero e prezzi del petrolio più bassi. In Francia il PMI Composite è sceso a 47,1 punti, soprattutto a causa della debolezza del settore dei servizi. L’instabilità politica e gli elevati costi di finanziamento hanno peggiorato le prospettive per il prossimo anno.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">Germania</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">Francia</a></li></ul>
+<div class="tab-content">
+<div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
+<div class="chart-wrapper">
+<a href="charts/it/pmis_de_sectors_it.svg" class="lightbox"><img id="img-pmis_de_sectors" src="charts/it/pmis_de_sectors_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('pmis_de_sectors', 'pmis_de_sectors.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+<div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
+<div class="chart-wrapper">
+<a href="charts/it/pmis_fr_sectors_it.svg" class="lightbox"><img id="img-pmis_fr_sectors" src="charts/it/pmis_fr_sectors_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('pmis_fr_sectors', 'pmis_fr_sectors.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="settore-dei-servizi-più-debole-in-spagna-e-italia" class="level3">
+<h3 class="anchored" data-anchor-id="settore-dei-servizi-più-debole-in-spagna-e-italia">Settore dei servizi più debole in Spagna e Italia</h3>
+<p>In Spagna il clima economico a novembre è rimasto espansivo, mentre in Italia è sceso sotto la soglia di crescita. In Spagna il PMI Composite è comunque arretrato a 51,8 punti, soprattutto a causa di un forte rallentamento nel settore dei servizi (51,5). In Italia il PMI è sceso a 49,2, in particolare per la debolezza del settore dei servizi.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-13-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-1" role="tab" aria-controls="tabset-13-1" aria-selected="true" href="">Spagna</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-13-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-2" role="tab" aria-controls="tabset-13-2" aria-selected="false" href="">Italia</a></li></ul>
 <div class="tab-content">
@@ -1120,9 +1122,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="le-ricerche-google-indicano-cautela-nei-consumi-in-germania-e-francia" class="level3">
-<h3 class="anchored" data-anchor-id="le-ricerche-google-indicano-cautela-nei-consumi-in-germania-e-francia">Le ricerche Google indicano cautela nei consumi in Germania e Francia</h3>
-<p>Le ricerche su Google per il termine «ristorante» in Germania e Francia segnalano una domanda privata debole e in calo. In entrambi i paesi l’intensità delle ricerche nelle ultime settimane è risultata inferiore alla media degli anni 2021-2024 nello stesso periodo dell’anno.</p>
+<section id="le-ricerche-su-google-segnalano-debolezza-dei-consumi" class="level3">
+<h3 class="anchored" data-anchor-id="le-ricerche-su-google-segnalano-debolezza-dei-consumi">Le ricerche su Google segnalano debolezza dei consumi</h3>
+<p>Le ricerche su Google per «Ristorante» in Germania e Francia indicano una domanda privata debole. In entrambi i Paesi l’intensità delle ricerche nelle ultime settimane è stata inferiore alla media degli anni 2021-2024 nello stesso periodo dell’anno.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-14-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-1" role="tab" aria-controls="tabset-14-1" aria-selected="true" href="">Germania</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-14-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-2" role="tab" aria-controls="tabset-14-2" aria-selected="false" href="">Francia</a></li></ul>
 <div class="tab-content">
@@ -1149,9 +1151,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="le-ricerche-google-mostrano-un-quadro-più-favorevole-nelleuropa-meridionale" class="level3">
-<h3 class="anchored" data-anchor-id="le-ricerche-google-mostrano-un-quadro-più-favorevole-nelleuropa-meridionale">Le ricerche Google mostrano un quadro più favorevole nell’Europa meridionale</h3>
-<p>Mentre in Spagna l’intensità di ricerca per il termine «ristorante» è rimasta in linea con la media degli anni 2021-2024, in Italia è risultata leggermente superiore.</p>
+<section id="ricerche-su-google-consumi-solidi-nelleuropa-meridionale" class="level3">
+<h3 class="anchored" data-anchor-id="ricerche-su-google-consumi-solidi-nelleuropa-meridionale">Ricerche su Google: consumi solidi nell’Europa meridionale</h3>
+<p>Mentre in Spagna l’intensità delle ricerche per «Ristorante» è rimasta in linea con la media del periodo 2021-2024, in Italia è risultata leggermente superiore.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-15-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-1" role="tab" aria-controls="tabset-15-1" aria-selected="true" href="">Spagna</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-15-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-2" role="tab" aria-controls="tabset-15-2" aria-selected="false" href="">Italia</a></li></ul>
 <div class="tab-content">
@@ -1178,9 +1180,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="eurozona-la-disoccupazione-rimane-bassa-nonostante-il-calo-dei-posti-vacanti" class="level3">
-<h3 class="anchored" data-anchor-id="eurozona-la-disoccupazione-rimane-bassa-nonostante-il-calo-dei-posti-vacanti">Eurozona: La disoccupazione rimane bassa nonostante il calo dei posti vacanti</h3>
-<p>La curva di Beveridge, che illustra il rapporto tra tasso di posti vacanti e tasso di disoccupazione, evidenzia un mercato del lavoro teso nell’Eurozona. Durante la crisi del coronavirus la curva si era spostata verso l’esterno, poiché le misure politiche avevano fatto sì che la disoccupazione rimanesse elevata nonostante l’alto numero di posti vacanti. Nel frattempo, queste rigidità si sono ampiamente riassorbite e la disoccupazione si trova su livelli storicamente bassi. Sebbene il tasso di posti vacanti sia diminuito, corrisponde di nuovo alla consueta relazione tra le due variabili.</p>
+<section id="eurozona-la-disoccupazione-resta-bassa-nonostante-meno-posti-vacanti" class="level3">
+<h3 class="anchored" data-anchor-id="eurozona-la-disoccupazione-resta-bassa-nonostante-meno-posti-vacanti">Eurozona: la disoccupazione resta bassa nonostante meno posti vacanti</h3>
+<p>La curva di Beveridge mostra che il rapporto tra posti vacanti e disoccupazione nell’Eurozona si è in gran parte normalizzato. Il tasso di posti vacanti è diminuito, mentre la disoccupazione resta su livelli storicamente bassi. Ciò indica un mercato del lavoro ancora teso.</p>
 <div class="chart-wrapper">
 <a href="charts/it/ea_beveridge_it.svg" class="lightbox"><img id="img-ea_beveridge" src="charts/it/ea_beveridge_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1193,9 +1195,21 @@ Salva
 </section>
 <section id="cina" class="level2">
 <h2 class="anchored" data-anchor-id="cina">Cina</h2>
-<section id="lattività-edilizia-in-cina-continua-a-non-mostrare-una-svolta" class="level3">
-<h3 class="anchored" data-anchor-id="lattività-edilizia-in-cina-continua-a-non-mostrare-una-svolta">L’attività edilizia in Cina continua a non mostrare una svolta</h3>
-<p>Il numero di nuovi cantieri avviati è rimasto debole anche a settembre e dal 2022 si attesta ben al di sotto dei livelli del 2010. Ciò si riflette anche nel numero di immobili incompiuti e completati, che continuano a non mostrare alcuna inversione di tendenza.</p>
+<section id="leconomia-interna-cinese-resta-debole" class="level3">
+<h3 class="anchored" data-anchor-id="leconomia-interna-cinese-resta-debole">L’economia interna cinese resta debole</h3>
+<p>Gli indici dei direttori agli acquisti per il novembre 2026 segnalano un’economia interna cinese ancora fragile. Il PMI ufficiale NBS si è collocato al di sotto della soglia di espansione di 50 sia nell’industria sia nei servizi. Il RatingDog PMI privato si è invece mantenuto in territorio espansivo.</p>
+<div class="chart-wrapper">
+<a href="charts/it/china_pmi_it.svg" class="lightbox"><img id="img-china_pmi" src="charts/it/china_pmi_it.svg" class="chart-img"></a>
+<div class="chart-actions">
+<button class="btn-download" onclick="downloadChart('china_pmi', 'china_pmi.svg', 'svg')">
+Salva
+</button>
+</div>
+</div>
+</section>
+<section id="il-settore-edile-cinese-continua-a-non-mostrare-segnali-di-inversione" class="level3">
+<h3 class="anchored" data-anchor-id="il-settore-edile-cinese-continua-a-non-mostrare-segnali-di-inversione">Il settore edile cinese continua a non mostrare segnali di inversione</h3>
+<p>Il numero di nuovi cantieri avviati è rimasto debole anche a ottobre e dal 2022 si colloca ben al di sotto del livello del 2010. Ciò si riflette anche nel numero di immobili in costruzione e completati, che continuano a non mostrare alcuna inversione di tendenza.</p>
 <div class="chart-wrapper">
 <a href="charts/it/china_real_estate_it.svg" class="lightbox"><img id="img-china_real_estate" src="charts/it/china_real_estate_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1205,9 +1219,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="i-consumatori-cinesi-rimangono-pessimisti" class="level3">
-<h3 class="anchored" data-anchor-id="i-consumatori-cinesi-rimangono-pessimisti">I consumatori cinesi rimangono pessimisti</h3>
-<p>In Cina il clima di fiducia dei consumatori è leggermente migliorato dall’inizio del 2025, ma rimane su livelli storicamente bassi. Anche la fiducia nel settore immobiliare è depressa. Il «National Real Estate Climate Index» registra un trend ribassista da tre anni. La pubblicazione dell’indice è stata sospesa a gennaio con la motivazione che l’indicatore non rifletteva più accuratamente l’effettivo andamento del settore immobiliare.</p>
+<section id="i-consumatori-cinesi-restano-pessimisti" class="level3">
+<h3 class="anchored" data-anchor-id="i-consumatori-cinesi-restano-pessimisti">I consumatori cinesi restano pessimisti</h3>
+<p>In Cina il clima di fiducia dei consumatori è leggermente migliorato dall’inizio del 2025, ma resta su livelli storicamente bassi. In particolare è depresso il sentiment nel settore immobiliare. Il «National Real Estate Climate Index» è in calo tendenziale da tre anni. La pubblicazione dell’indice è stata sospesa a gennaio con la motivazione che l’indicatore non rifletterebbe più correttamente l’effettiva evoluzione del settore immobiliare.</p>
 <div class="chart-wrapper">
 <a href="charts/it/china_consumer_confidence_it.svg" class="lightbox"><img id="img-china_consumer_confidence" src="charts/it/china_consumer_confidence_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1218,8 +1232,8 @@ Salva
 </div>
 </section>
 <section id="cina-disoccupazione-giovanile-molto-elevata" class="level3">
-<h3 class="anchored" data-anchor-id="cina-disoccupazione-giovanile-molto-elevata">Cina: Disoccupazione giovanile molto elevata</h3>
-<p>Il tasso di disoccupazione della Cina si è mosso lateralmente intorno al 5 % negli ultimi anni, attestandosi a settembre al 5,2 %. La disoccupazione giovanile, definita come il tasso di disoccupazione tra i giovani dai 16 ai 24 anni, ha raggiunto a metà 2023 il 21,3 %. Dopo una sospensione della pubblicazione di sei mesi, da dicembre 2023 è disponibile una nuova statistica «esclusi gli studenti». Dopo l’aumento di agosto, a settembre è scesa leggermente al 18,0 %, pur rimanendo su livelli elevati.</p>
+<h3 class="anchored" data-anchor-id="cina-disoccupazione-giovanile-molto-elevata">Cina: disoccupazione giovanile molto elevata</h3>
+<p>Il tasso di disoccupazione in Cina si è mosso lateralmente intorno al 5 % negli ultimi anni e a ottobre si è attestato al 5,1 %. La disoccupazione giovanile, definita come il tasso di disoccupazione nella fascia tra i 16 e i 24 anni, ha raggiunto il 21,3 % a metà 2023. Dopo una pausa nella pubblicazione di sei mesi, dal dicembre 2023 esiste una nuova statistica «esclusi gli studenti». Dopo il rialzo di agosto, a ottobre questo tasso è ulteriormente sceso al 17,2 %, rimanendo tuttavia su livelli elevati.</p>
 <div class="chart-wrapper">
 <a href="charts/it/china_unemployment_it.svg" class="lightbox"><img id="img-china_unemployment" src="charts/it/china_unemployment_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1229,9 +1243,9 @@ Salva
 </div>
 </div>
 </section>
-<section id="la-cina-contrasta-la-debolezza-interna-con-una-politica-monetaria-espansiva" class="level3">
-<h3 class="anchored" data-anchor-id="la-cina-contrasta-la-debolezza-interna-con-una-politica-monetaria-espansiva">La Cina contrasta la debolezza interna con una politica monetaria espansiva</h3>
-<p>La banca centrale cinese gestisce la propria politica monetaria principalmente attraverso tre strumenti: il tasso overnight di reverse repo, il Loan Prime Rate (LPR) a un anno delle banche commerciali e il coefficiente di riserva obbligatoria (RRR). A novembre 2026 il tasso overnight (1,25 %) ha sostituito il precedente tasso a 7 giorni quale tasso di riferimento per la gestione quotidiana della liquidità. Negli ultimi anni la PBoC ha ridotto più volte tutti i tassi guida al fine di fornire maggiore liquidità e sostenere così l’economia attraverso l’espansione creditizia. Per il 2026 e il 2027 segnala un orientamento che rimarrà espansivo.</p>
+<section id="cina-politica-monetaria-prudentemente-espansiva" class="level3">
+<h3 class="anchored" data-anchor-id="cina-politica-monetaria-prudentemente-espansiva">Cina: politica monetaria prudentemente espansiva</h3>
+<p>La banca centrale cinese gestisce la propria politica monetaria soprattutto attraverso tre strumenti: il tasso Overnight Reverse Repo, la Loan Prime Rate (LPR) a un anno delle banche commerciali e il coefficiente di riserva obbligatoria (RRR). Nel novembre 2026 il tasso overnight (1,25 %) ha sostituito il precedente tasso a 7 giorni come tasso di riferimento per la gestione quotidiana della liquidità. Negli ultimi anni la PBoC ha ridotto più volte tutti i tassi guida per immettere maggiore liquidità e sostenere così la congiuntura tramite l’espansione del credito. Per il 2026 e il 2027 segnala un orientamento ancora espansivo.</p>
 <div class="chart-wrapper">
 <a href="charts/it/china_policy_rates_it.svg" class="lightbox"><img id="img-china_policy_rates" src="charts/it/china_policy_rates_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1243,14 +1257,14 @@ Salva
 </section>
 </section>
 </section>
-<section id="prospettive" class="level1">
-<h1>Prospettive</h1>
-<section id="prospettive-1" class="level2 unlisted">
-<h2 class="unlisted anchored" data-anchor-id="prospettive-1">Prospettive</h2>
+<section id="prospettive-economiche-crescita-nonostante-i-venti-contrari" class="level1">
+<h1>Prospettive economiche: crescita nonostante i venti contrari</h1>
+<div class="chapter-divider-media">
 <p><img src="markt.png" class="feature-image nolightbox img-fluid"></p>
+</div>
 <section id="impulsi-fiscali-positivi-nel-2026-nelleurozona-nel-2027-in-cina" class="level3">
 <h3 class="anchored" data-anchor-id="impulsi-fiscali-positivi-nel-2026-nelleurozona-nel-2027-in-cina">Impulsi fiscali positivi: nel 2026 nell’Eurozona, nel 2027 in Cina</h3>
-<p>L’impulso fiscale misura la variazione del disavanzo primario corretto per il ciclo economico in percentuale del PIL (valori positivi indicano espansione fiscale, valori negativi restrizione – indipendentemente dal livello assoluto del disavanzo). Nell’Area Euro, soprattutto il programma tedesco per la difesa e gli investimenti garantisce nel 2026 un impulso positivo di +0,6 % del PIL; per il 2027 segue a stento un impulso aggiuntivo (+0,03 %). In Cina l’impulso nel 2026 risulta moderatamente positivo (+0,26 %) e si rafforza nel 2027 a +0,32 %. Negli Stati Uniti, al contrario, nel 2027 la politica fiscale vira verso un impulso restrittivo (-0,24 %).</p>
+<p>L’impulso fiscale misura la variazione del disavanzo primario corretto per il ciclo in percentuale del PIL (valori positivi indicano espansione fiscale, negativi restrizione, indipendentemente dal livello assoluto del disavanzo). Nell’Eurozona è soprattutto il programma tedesco per la difesa e gli investimenti a generare nel 2026 un impulso positivo pari a +0,6 % del PIL; per il 2027 segue appena un ulteriore impulso minimo (+0,03 %). In Cina l’impulso risulta moderatamente positivo nel 2026 (+0,26 %) e si rafforza nel 2027 al +0,32 %. Negli Stati Uniti, invece, la politica fiscale diventa restrittiva nel 2027 (-0,24 %).</p>
 <div class="chart-wrapper">
 <a href="charts/it/fiscal_impulse_it.svg" class="lightbox"><img id="img-fiscal_impulse" src="charts/it/fiscal_impulse_it.svg" class="chart-img"></a>
 <div class="chart-actions">
@@ -1290,12 +1304,12 @@ Salva
 <tr class="odd">
 <td><strong>USA</strong></td>
 <td style="text-align: center;"><span class="math inline">+</span></td>
-<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;">0</td>
 <td style="text-align: center;"><span class="math inline">-</span></td>
 <td style="text-align: center;"><strong>2,1%</strong></td>
-<td style="text-align: center;">2,2%</td>
+<td style="text-align: center;">2,4%</td>
 <td style="text-align: center;"><strong>1,9%</strong></td>
-<td style="text-align: center;">2,2%</td>
+<td style="text-align: center;">2,3%</td>
 </tr>
 <tr class="even">
 <td><strong>Cina</strong></td>
@@ -1312,20 +1326,20 @@ Salva
 <td style="text-align: center;"><span class="math inline">+</span></td>
 <td style="text-align: center;"><span class="math inline">+</span></td>
 <td style="text-align: center;"><span class="math inline">-</span></td>
-<td style="text-align: center;"><strong>0,6%</strong></td>
-<td style="text-align: center;">1,0%</td>
 <td style="text-align: center;"><strong>1,0%</strong></td>
-<td style="text-align: center;">1,3%</td>
+<td style="text-align: center;">1,1%</td>
+<td style="text-align: center;"><strong>1,0%</strong></td>
+<td style="text-align: center;">1,2%</td>
 </tr>
 <tr class="even">
 <td><strong>Germania</strong></td>
 <td style="text-align: center;"><span class="math inline">+</span></td>
 <td style="text-align: center;"><span class="math inline">+</span></td>
 <td style="text-align: center;"><span class="math inline">-</span></td>
-<td style="text-align: center;"><strong>0,7%</strong></td>
+<td style="text-align: center;"><strong>1,0%</strong></td>
 <td style="text-align: center;">1,0%</td>
 <td style="text-align: center;"><strong>0,8%</strong></td>
-<td style="text-align: center;">1,1%</td>
+<td style="text-align: center;">1,2%</td>
 </tr>
 </tbody>
 </table>
@@ -1336,12 +1350,12 @@ Salva
 <p><strong>USA:</strong> Il miglioramento della situazione aziendale, unitamente alla stabilità dei consumi privati e alla solida tenuta del mercato del lavoro, giustifica il momentum positivo. Gli sviluppi dell’IA sostengono la crescita attraverso un effetto ricchezza positivo sui consumi privati. Sul fronte della politica fiscale non è previsto alcun risanamento di bilancio. L’impulso fiscale negativo giustifica la nostra classificazione complessivamente neutrale della politica fiscale. Dal punto di vista della politica monetaria, entro metà 2027 vengono scontati diversi rialzi dei tassi, il che inasprisce le condizioni di finanziamento.</p>
 <p><strong>Cina:</strong> Il perdurare della debolezza del settore immobiliare grava sulla domanda interna. L’industria stabilizza la congiuntura attraverso le esportazioni, sebbene in particolare tramite sovvenzioni, il che evidenzia sovraccapacità produttive ed esercita effetti deflazionistici. Dalla politica fiscale e monetaria sono attesi impulsi lievemente positivi.</p>
 </div><div class="column" style="width:50%;">
-<p><strong>Eurozona / Germania:</strong> La ripresa in Germania sostiene il momentum nell’Eurozona, mentre la Francia rimane debole. Spagna e Italia contribuiscono alla crescita, con il settore dei servizi che fornisce il contributo principale. I programmi congiunturali finanziati a debito, soprattutto in Germania, dovrebbero imprimere una spinta entro fine 2026. Senza deregolamentazione, tuttavia, gli investimenti tedeschi in infrastrutture e difesa avranno un impatto limitato. L’aumento dei prezzi di petrolio e gas nonché condizioni di finanziamento più restrittive appesantiscono ulteriormente la congiuntura. Per la Germania abbiamo lievemente alzato la nostra stima allo 0,7 %, mentre per l’Eurozona rimane ferma allo 0,6 %.</p>
+<p><strong>Eurozona / Germania:</strong> Una ripresa in Germania sostiene il momentum nell’Eurozona, mentre la Francia rimane debole. Spagna e Italia contribuiscono alla crescita, con il settore dei servizi che fornisce il contributo principale. I programmi congiunturali finanziati a debito, soprattutto in Germania, dovrebbero imprimere una spinta entro fine 2026. Senza deregolamentazione, tuttavia, gli investimenti tedeschi in infrastrutture e difesa avranno verosimilmente solo un effetto debole sulla crescita. I prezzi energetici elevati (in particolare del gas naturale) nonché condizioni di finanziamento più restrittive gravano ulteriormente sulla congiuntura.</p>
 </div>
 </div>
 </section>
 <section id="note-legali" class="level3">
-<h3 class="anchored" data-anchor-id="note-legali">Note Legali</h3>
+<h3 class="anchored" data-anchor-id="note-legali">Note legali</h3>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p>Le informazioni contenute nel presente documento e le opinioni espresse riflettono le valutazioni dell’autore al momento della pubblicazione e possono cambiare in qualsiasi momento senza preavviso. Le indicazioni relative a dichiarazioni previsionali riflettono la visione e le aspettative future dell’autore. Le opinioni e le aspettative possono differire dalle valutazioni espresse in altri documenti di Flossbach von Storch SE. I contributi vengono messi a disposizione a soli fini informativi e senza alcun vincolo contrattuale o di altra natura. Le informazioni e le valutazioni contenute non costituiscono una consulenza in materia di investimenti o altra raccomandazione. È esclusa qualsiasi responsabilità per la completezza, l’attualità e la correttezza delle informazioni e delle valutazioni fornite. <strong>L’andamento storico non è un indicatore affidabile dell’andamento futuro.</strong></p>
@@ -1351,7 +1365,6 @@ Salva
 </div>
 <script>
 </script>
-</section>
 </section>
 </section>
 
@@ -1767,7 +1780,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"openEffect":"zoom","selector":".lightbox","loop":false,"descPosition":"bottom","closeEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","descPosition":"bottom","loop":false,"closeEffect":"zoom","openEffect":"zoom"});
 window.onload = () => {
   lightboxQuarto.on('slide_before_load', (data) => {
     const { slideIndex, slideNode, slideConfig, player, trigger } = data;
