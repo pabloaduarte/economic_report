@@ -206,11 +206,7 @@ ul.task-list li input[type="checkbox"] {
           section.id === 'legal-notice' ||
           section.id === 'aviso-legal' ||
           section.id === 'avviso-legale' ||
-          section.id === 'note-legali' ||
-          section.id.includes('konjunkturprognose') ||
-          section.id.includes('forecast') ||
-          section.id.includes('previsi') ||
-          section.id.includes('prognose')) {
+          section.id === 'note-legali') {
         return;
       }
 
@@ -1781,7 +1777,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","openEffect":"zoom","loop":false,"descPosition":"bottom","closeEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom"});
 window.onload = () => {
   lightboxQuarto.on('slide_before_load', (data) => {
     const { slideIndex, slideNode, slideConfig, player, trigger } = data;
